@@ -1,10 +1,37 @@
 # -----------------------------------------------------------
 # キーバインドのカスタマイズ (manager)
 # -----------------------------------------------------------
+
 [[mgr.prepend_keymap]]
 on   = [ "z" ]
+run  = "noop"
+desc = "Search options..."
+
+[[mgr.prepend_keymap]]
+on   = [ "z", "z" ]
 run  = "plugin fzf --args=files"
 desc = "fzf file search"
+
+[[mgr.prepend_keymap]]
+on   = [ "z", "g" ]
+desc = "fzf grep search & jump"
+run  = '''
+shell '
+  result=$(fzf --ansi --disabled --layout=reverse \
+    --bind "start:reload(rg --column --line-number --no-heading --color=always --smart-case -- \"\")" \
+    --bind "change:reload(rg --column --line-number --no-heading --color=always --smart-case -- {q} || true)" \
+  )
+  if [ -n "$result" ]; then
+    file=$(echo "$result" | cut -d":" -f1)
+    ya emit reveal "$file"
+  fi
+  true
+' --block
+'''
+# [[mgr.prepend_keymap]]
+# on   = [ "z", "g" ]
+# run  = "shell \"result=\\$(fzf --ansi --disabled --layout=reverse --bind \\\"start:reload(rg --column --line-number --no-heading --color=always --smart-case -- '')\\\" --bind \\\"change:reload(rg --column --line-number --no-heading --color=always --smart-case -- {q} || true)\\\"); if [ -n \\\"\\$result\\\" ]; then file=\\$(echo \\\"\\$result\\\" | cut -d':' -f1); ya emit reveal \\\"\\$file\\\"; fi; true\" --block"
+# desc = "fzf grep search & jump"
 
 [[mgr.prepend_keymap]]
 on   = [ "<C-f>" ]

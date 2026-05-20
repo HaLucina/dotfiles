@@ -1,20 +1,15 @@
 #!/bin/bash
 
+# MyLib ---------------------------------------------------------------
+
+source "$HOME/.local/lib/shell/log.sh"
+
 # Constants -----------------------------------------------------------
 
 DOTFILES_DIR="$HOME/dotfiles"
 OBSIDIAN_PKG="obsidian"
 REAL_PLUGINS_DIR="$HOME/Documents/obsidian/.obsidian/plugins"
 DOT_PLUGINS_DIR="$DOTFILES_DIR/obsidian/Documents/obsidian/.obsidian/plugins"
-
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-NC='\033[0m'
-
-# Helpers -------------------------------------------------------------
-
-log_info() { printf "${YELLOW}[System]${NC} %s\n" "$1"; }
-log_success() { printf "${GREEN}[Success]${NC} %s\n" "$1"; }
 
 # Core Logic (Functional Approach) ------------------------------------
 
@@ -27,7 +22,7 @@ sync_plugin_setting() {
 
     # 「dotfiles側に未存在」かつ「data.jsonが存在」する場合のみ実行 (Filter & Map)
     if [[ ! -d "$target_dot_dir" && -f "$plugin_path/data.json" ]]; then
-        log_info "New plugin detected: $plugin_name"
+        lib_log_info "New plugin detected: $plugin_name"
         mkdir -p "$target_dot_dir"
         mv "$plugin_path/data.json" "$target_dot_dir/"
     fi
@@ -35,9 +30,9 @@ sync_plugin_setting() {
 
 # 2. メイン処理のパイプライン化
 process_plugins() {
-    # exportすることで、外部コマンド(xargs)から関数を呼び出せるようにする
-    export -f log_info sync_plugin_setting
-    export DOT_PLUGINS_DIR YELLOW NC
+    # 外部コマンド(xargs)先の別シェルでも共通関数が動くようにexportする
+    export -f lib_log_info sync_plugin_setting
+    export DOT_PLUGINS_DIR
 
     # 手続き的なループの代わりに、findの結果をxargsで処理(イテレート)
     find "$REAL_PLUGINS_DIR" -maxdepth 1 -mindepth 1 -type d -print0 | \
@@ -45,7 +40,7 @@ process_plugins() {
 }
 
 relink_stow() {
-    log_info "Restructuring symbolic links with GNU Stow..."
+    lib_log_info "Restructuring symbolic links with GNU Stow..."
     cd "$DOTFILES_DIR" && {
         stow -D "$OBSIDIAN_PKG"
         stow -v -R --no-folding "$OBSIDIAN_PKG"
@@ -57,5 +52,5 @@ relink_stow() {
 process_plugins
 relink_stow
 
-log_success "All processes completed elegantly."
+lib_log_success "All processes completed elegantly."
 exit 0

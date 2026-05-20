@@ -1,22 +1,14 @@
 #!/bin/bash
 
+# MyLib ---------------------------------------------------------------
+
+source "$HOME/.local/lib/shell/log.sh"
+
 # Constants -----------------------------------------------------------
 
 OBSIDIAN_DIR="$HOME/Documents/obsidian"
 PLUGINS_DIR="$OBSIDIAN_DIR/.obsidian/plugins"
 CONFIG_FILE="$OBSIDIAN_DIR/.obsidian/community-plugins.json"
-
-GREEN='\033[0;32m'
-RED='\033[0;31m'
-YELLOW='\033[1;33m'
-NC='\033[0m'
-
-# Helpers -------------------------------------------------------------
-
-# 全てのログを標準エラー(>&2)に出力することで、関数の戻り値を汚さない
-log_info() { printf "${YELLOW}[System]${NC} %s\n" "$1" >&2; }
-log_success() { printf "${GREEN}[Success]${NC} %s\n" "$1" >&2; }
-log_error() { printf "${RED}[Error]${NC} %s\n" "$1" >&2; }
 
 # Core Logic ----------------------------------------------------------
 
@@ -37,7 +29,7 @@ install_plugin() {
     tag=$(get_latest_stable_tag "$repo")
 
     if [[ -z "$tag" || "$tag" == "null" ]]; then
-        log_error "No stable release found for $repo."
+        lib_log_error "No stable release found for $repo."
         exit 1
     fi
 
@@ -48,7 +40,7 @@ install_plugin() {
     plugin_id=$(get_plugin_id_from_manifest "$manifest_url")
     local target_dir="$PLUGINS_DIR/$plugin_id"
 
-    log_info "Installing $plugin_id ($tag)..."
+    lib_log_info "Installing $plugin_id ($tag)..."
     mkdir -p "$target_dir"
 
     # 必須ファイルと、任意ファイル(styles.css)をスマートに処理
@@ -69,17 +61,17 @@ enable_plugin() {
     
     # Obsidian起動中は設定の上書きリスクがあるため中断
     if pgrep -x "obsidian" > /dev/null; then
-        log_error "Obsidian is running. Please close it before activating plugins."
+        lib_log_error "Obsidian is running. Please close it before activating plugins."
         return 1
     fi
 
-    log_info "Activating $id..."
+    lib_log_info "Activating $id..."
     [ -f "$CONFIG_FILE" ] || echo "[]" > "$CONFIG_FILE"
     
     local tmp
     tmp=$(mktemp)
     jq "(. + [\"$id\"]) | unique" "$CONFIG_FILE" > "$tmp" && mv "$tmp" "$CONFIG_FILE"
-    log_success "Successfully added $id to community-plugins.json."
+    lib_log_success "Successfully added $id to community-plugins.json."
 }
 
 # Execute -------------------------------------------------------------
@@ -92,4 +84,4 @@ ID=$(install_plugin "$TARGET_REPO")
 # 有効化処理を実行
 enable_plugin "$ID" || exit 1
 
-log_success "Deployment of '$ID' finished elegantly."
+lib_log_success "Deployment of '$ID' finished elegantly."
