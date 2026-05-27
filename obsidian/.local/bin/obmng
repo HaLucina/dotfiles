@@ -1,0 +1,211 @@
+#!/bin/bash
+
+# MyLib ---------------------------------------------------------------
+
+source "$HOME/.local/lib/shell/init.sh"
+
+# Constants -----------------------------------------------------------
+DOTFILES_DIR="$HOME/dotfiles"
+OBSIDIAN_PKG="obsidian"
+OBSIDIAN_DIR="$HOME/Documents/obsidian"
+REAL_PLUGINS_DIR="$OBSIDIAN_DIR/.obsidian/plugins"
+DOT_PLUGINS_DIR="$DOTFILES_DIR/obsidian/Documents/obsidian/.obsidian/plugins"
+CONFIG_FILE="$OBSIDIAN_DIR/.obsidian/community-plugins.json"
+
+# Helper Functions ----------------------------------------------------
+
+get_latest_stable_tag() {
+    local repo=$1
+    curl -s "https://api.github.com/repos/$repo/releases" | \
+        jq -r '. | map(select(.prerelease == false and (.tag_name | test("beta|alpha|rc"; "i") | not))) | .[0].tag_name'
+}
+
+get_plugin_id_from_manifest() {
+    local manifest_url=$1
+    curl -s "$manifest_url" | jq -r '.id'
+}
+
+check_obsidian_running() {
+    if pgrep -x "obsidian" > /dev/null; then
+        lib_log_error "Obsidian is running. Please close it before proceeding."
+        exit 1
+    fi
+}
+
+# Subcommands ---------------------------------------------------------
+
+# 1. 復元: Stow完了状態（フォルダごとのリンク）から、ファイル単位に分解してバイナリ類を自動導入
+cmd_restore() {
+    lib_log_info "Starting plugin restoration..."
+    
+    if [ ! -f "$CONFIG_FILE" ]; then
+        lib_log_error "Configuration file not found: $CONFIG_FILE"
+        lib_log_error "Please run 'stow $OBSIDIAN_PKG' from your dotfiles first."
+        exit 1
+    fi
+
+    # 【重要】ここで一度、Stowのフォルダごとリンク（Folding）を強制的にファイル単位のリンクへ分解・張り直す
+    # これにより、ダウンロード前に「data.jsonだけがリンク」の状態が作られます
+    lib_log_info "Unfolding directory links to file-level links..."
+    cd "$DOTFILES_DIR" || exit 1
+    stow -R --no-folding "$OBSIDIAN_PKG"
+
+    # コミュニティプラグイン一覧APIから、IDとリポジトリのマップを取得
+    local registry_json
+    registry_json=$(curl -s "https://raw.githubusercontent.com/obsidianmd/obsidian-releases/master/community-plugins.json")
+    
+    if [ -z "$registry_json" ]; then
+        lib_log_error "Failed to fetch Obsidian plugin registry."
+        exit 1
+    fi
+
+    # community-plugins.jsonに記載されている有効化済みIDをループ処理
+    jq -r '.[]' "$CONFIG_FILE" | while read -r plugin_id; do
+        if [ -z "$plugin_id" ]; then continue; fi
+
+        local target_dir="$REAL_PLUGINS_DIR/$plugin_id"
+
+        # すでに main.js が存在する場合はインストール済みとしてスキップ
+        if [ -f "$target_dir/main.js" ]; then
+            lib_log_info "Plugin '$plugin_id' already has core files. Skipping."
+            continue
+        fi
+
+        # レジストリからIDに対応する repo を検索
+        local repo
+        repo=$(echo "$registry_json" | jq -r ".[] | select(.id == \"$plugin_id\") | .repo")
+
+        if [[ -z "$repo" || "$repo" == "null" ]]; then
+            lib_log_error "Could not find repository for plugin ID: $plugin_id"
+            continue
+        fi
+
+        lib_log_info "Found repository '$repo' for ID '$plugin_id'. Restoring core files..."
+        
+        # 上記の再Stowにより、target_dirは「実体フォルダ」になり、中身のdata.jsonだけがリンクになっています
+        # なので、ここにダウンロードしてもdotfiles側には絶対に混入しません
+        local tag
+        tag=$(get_latest_stable_tag "$repo")
+        if [[ -z "$tag" || "$tag" == "null" ]]; then
+            lib_log_error "No stable release found for $repo."
+            continue
+        fi
+
+        local base_url="https://github.com/$repo/releases/download/$tag"
+
+        # main.js, manifest.json, styles.css をダウンロード（PCローカルの実体に書き込まれる）
+        for file in "main.js" "manifest.json" "styles.css"; do
+            curl -sL --fail "$base_url/$file" -o "$target_dir/$file" 2>/dev/null
+        done
+
+        if [ ! -f "$target_dir/data.json" ]; then
+            echo "{}" > "$target_dir/data.json"
+        fi
+
+        lib_log_success "Restored $plugin_id ($tag)."
+    done
+
+    lib_log_success "Restoration process completed perfectly."
+}
+# 2. 単体インストール & 有有効化
+cmd_install() {
+    local repo=$1
+    if [ -z "$repo" ]; then
+        lib_log_error "Usage: obmng.sh install <user/repo>"
+        exit 1
+    fi
+
+    local tag
+    tag=$(get_latest_stable_tag "$repo")
+
+    if [[ -z "$tag" || "$tag" == "null" ]]; then
+        lib_log_error "No stable release found for $repo."
+        return 1
+    fi
+
+    local base_url="https://github.com/$repo/releases/download/$tag"
+    local manifest_url="https://raw.githubusercontent.com/$repo/$tag/manifest.json"
+    
+    local plugin_id
+    plugin_id=$(get_plugin_id_from_manifest "$manifest_url")
+    local target_dir="$REAL_PLUGINS_DIR/$plugin_id"
+
+    lib_log_info "Installing $plugin_id ($tag)..."
+    mkdir -p "$target_dir"
+
+    for file in "main.js" "manifest.json" "styles.css"; do
+        curl -sL --fail "$base_url/$file" -o "$target_dir/$file" 2>/dev/null
+    done
+
+    [ ! -f "$target_dir/data.json" ] && echo "{}" > "$target_dir/data.json"
+    
+    check_obsidian_running
+    lib_log_info "Activating $plugin_id..."
+    [ -f "$CONFIG_FILE" ] || echo "[]" > "$CONFIG_FILE"
+    
+    local tmp
+    tmp=$(mktemp)
+    jq "(. + [\"$plugin_id\"]) | unique" "$CONFIG_FILE" > "$tmp" && mv "$tmp" "$CONFIG_FILE"
+    
+    lib_log_success "Successfully installed and activated $plugin_id."
+}
+
+# 3. 運用中の同期: 新規手動導入されたプラグインの data.json を dotfiles へ退避 & Stow再リンク
+sync_plugin_setting() {
+    local plugin_path="$1"
+    local plugin_name=$(basename "$plugin_path")
+    local target_dot_dir="$DOT_PLUGINS_DIR/$plugin_name"
+
+    # 「dotfiles側に未存在」かつ「実体にdata.jsonが存在（シンボリックリンクではない）」場合のみ実行
+    if [[ ! -d "$target_dot_dir" && -f "$plugin_path/data.json" && ! -L "$plugin_path/data.json" ]]; then
+        lib_log_info "New manual plugin detected: $plugin_name"
+        mkdir -p "$target_dot_dir"
+        mv "$plugin_path/data.json" "$target_dot_dir/"
+    fi
+}
+
+relink_stow() {
+    lib_log_info "Restructuring symbolic links with GNU Stow..."
+    cd "$DOTFILES_DIR" || exit 1
+    stow -D "$OBSIDIAN_PKG"
+    stow -v -R --no-folding "$OBSIDIAN_PKG"
+}
+
+cmd_sync() {
+    check_obsidian_running
+    
+    export -f lib_log_info lib_log_success lib_log_error sync_plugin_setting
+    export DOT_PLUGINS_DIR
+
+    find "$REAL_PLUGINS_DIR" -maxdepth 1 -mindepth 1 -type d -print0 | \
+        xargs -0 -I {} bash -c 'sync_plugin_setting "$@"' _ {}
+
+    relink_stow
+    lib_log_success "Sync and Stow alignment completed elegantly."
+}
+
+# Entry Point ---------------------------------------------------------
+
+usage() {
+    echo "Usage: obmng.sh <subcommand> [args]"
+    echo "Subcommands:"
+    echo "  restore            Install missing core files (.js/.json) for stowed plugins"
+    echo "  install <repo>     Install and enable a specific plugin"
+    echo "  sync               Move new manual data.json files to dotfiles and refresh Stow"
+    exit 1
+}
+
+case "$1" in
+    restore)
+        cmd_restore
+        ;;
+    install)
+        cmd_install "$2"
+        ;;
+    sync)
+        cmd_sync
+        ;;
+    *)
+        usage
+        ;;
+esac

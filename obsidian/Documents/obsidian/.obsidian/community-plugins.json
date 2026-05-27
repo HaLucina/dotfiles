@@ -1,11 +1,14 @@
 [
+  "obsidian-style-settings",
+  "calendar",
+  "dataview",
+  "obsidian-front-matter-title-plugin",
+  "obsidian-frontmatter-tag-suggest",
+  "homepage",
+  "obsidian-minimal-settings",
   "tag-wrangler",
   "templater-obsidian",
-  "homepage",
-  "dataview",
-  "obsidian-frontmatter-tag-suggest",
-  "obsidian-front-matter-title-plugin",
-  "obsidian-minimal-settings",
-  "obsidian-style-settings",
-  "obsidian-vimrc-support"
+  "obsidian-vimrc-support",
+  "table-editor-obsidian",
+  "obsidian-another-quick-switcher"
 ]

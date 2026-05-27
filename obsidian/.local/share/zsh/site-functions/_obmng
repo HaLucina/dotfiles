@@ -1,0 +1,30 @@
+#compdef obmng
+
+local context state line
+typeset -A opt_args
+
+_arguments \
+    '1:subcommand:->subcmd' \
+    '*:arguments:->args'
+
+case "$state" in
+    subcmd)
+        local -a subcmds
+        subcmds=(
+            'restore:Install missing core files (.js/.json) for stowed plugins'
+            'install:Install and enable a specific GitHub plugin'
+            'sync:Move new manual data.json files to dotfiles and refresh Stow'
+        )
+        _describe -t subcommands 'obmng subcommands' subcmds
+        ;;
+    args)
+        case "$words[2]" in
+            install)
+                _message 'github repository (e.g., user/repo)'
+                ;;
+            *)
+                _message 'no more arguments required'
+                ;;
+        esac
+        ;;
+esac
