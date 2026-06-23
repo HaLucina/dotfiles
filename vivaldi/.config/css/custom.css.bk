@@ -1,0 +1,59 @@
+/* アクティブなタブの背景を鮮やかな色にして、角を丸くする */
+.tab-position .tab.active {
+    background-color: #ff4757 !important;
+    color: white !important;
+    border-radius: 8px !important;
+}
+
+/* ついでにタブバー全体の隙間を調整してみる */
+.tab-strip {
+    gap: 4px;
+}
+
+/* ==========================================================================
+   Vivaldi Custom UI: アドレスバー完全テキスト化（Tabキー爆速化用）
+   ========================================================================= */
+
+/* --------------------------------------------------------------------------
+   非表示にするUI要素
+   --------------------------------------------------------------------------
+   目的:
+   - サイト情報（鍵マーク・証明書情報）
+   - コンテンツブロッカー
+   - ブックマークボタン
+   - Reader Mode関連
+   - 入力履歴ドロップダウン
+
+   方針:
+   - クラス名を第一候補として使用
+   - Vivaldiアップデート時の保険として title 属性も併用
+   -------------------------------------------------------------------------- */
+
+.UrlBar-AddressField .SiteInfoButton,
+.UrlBar-AddressField .ContentBlocker-Control,
+.UrlBar-AddressField .BookmarkButton,
+
+/* Reader Mode */
+.UrlBar-AddressField .PageActionContainer,
+.UrlBar-AddressField .ReaderMode-Button,
+.UrlBar-AddressField [class*="ReaderMode"],
+.UrlBar-AddressField button[title*="読書"],
+.UrlBar-AddressField button[title*="Reader"],
+
+/* 入力履歴 */
+.UrlBar-AddressField .UrlField-SearchCallback,
+.UrlBar-AddressField .UrlField-Callbacks-Toggle,
+.UrlBar-AddressField .UrlField-Trigger,
+.UrlBar-AddressField .toggle-dropdown,
+.UrlBar-AddressField [title*="入力履歴"],
+.UrlBar-AddressField [title*="Typed History"] {
+    display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   URL表示領域を最大化
+   -------------------------------------------------------------------------- */
+
+.UrlBar-AddressField .UrlBar-UrlField {
+    padding-inline: 0 !important;
+}

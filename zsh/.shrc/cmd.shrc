@@ -44,7 +44,6 @@ alias ..='cd ..'
 alias rmi='rm -i'
 alias rmf='rm -fr'
 
-
 # Neovim commands
 alias v='nvim'
 alias v.='nvim .'
@@ -52,11 +51,17 @@ alias vz='f_vz' # Fuzzy open and edit zsh config parts
 alias vn='f_vn' # Fuzzy open and edit Neovim config parts
 alias sz='source ~/.zshrc'
 
+
+alias sonif='sonic off' # ~/dotfiles/scripts/.local/bin/sonic
+
+# Obsidian commands
 alias o='nohup /home/halucina/.local/bin/obsidian --no-sandbox >/dev/null 2>&1 &'
+alias bs="zsh /home/halucina/Documents/obsidian/Blog/script/sync-quartz.sh"
+alias bb="cd /home/halucina/Documents/obsidian/Blog/quartz/ && npx quartz build --serve && cd -"
 # Legacy command from the WSL era; updated for the current native Linux environment.
 # alias o='(nohup /mnt/z/launchers/obsidian/Obsidian.exe &> /dev/null &)'
 
-# Custom utility functions
+# Custom utility functions(func.shrc #yazi)
 alias pss='f_pss'         # Search for processes by pattern
 alias gre='f_gre'         # Recursively grep for pattern in files
-alias y='f_y'             # Open Yazi ($HOME/.zsh/script/func.shrc)
+alias y='f_y'             # Open Yazi 

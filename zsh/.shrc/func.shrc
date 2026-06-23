@@ -75,6 +75,7 @@ f_vn() {
 }
 
 
+# yazi
 # --- Yazi Shell Wrapper ---
 f_y() {
     local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
