@@ -1,0 +1,1 @@
+/home/halucina/dotfiles/rust-scripts/target/release/hello: /home/halucina/dotfiles/rust-scripts/src/bin/hello.rs /home/halucina/dotfiles/rust-scripts/src/lib.rs /home/halucina/dotfiles/rust-scripts/src/prelude.rs

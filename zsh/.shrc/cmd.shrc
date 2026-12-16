@@ -56,8 +56,8 @@ alias sonif='sonic off' # ~/dotfiles/scripts/.local/bin/sonic
 
 # Obsidian commands
 alias o='nohup /home/halucina/.local/bin/obsidian --no-sandbox >/dev/null 2>&1 &'
-alias bs="zsh /home/halucina/Documents/obsidian/Blog/script/sync-quartz.sh"
-alias bb="cd /home/halucina/Documents/obsidian/Blog/quartz/ && npx quartz build --serve && cd -"
+alias bs="zsh /home/halucina/Documents/blog/script/sync-quartz.sh"
+alias bb="cd /home/halucina/Documents/blog/quartz/ && npx quartz build --serve && cd -"
 # Legacy command from the WSL era; updated for the current native Linux environment.
 # alias o='(nohup /mnt/z/launchers/obsidian/Obsidian.exe &> /dev/null &)'
 

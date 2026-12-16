@@ -1,0 +1,1 @@
+/home/halucina/dotfiles/rust-scripts/target/debug/test: /home/halucina/dotfiles/rust-scripts/src/bin/test.rs /home/halucina/dotfiles/rust-scripts/src/lib.rs /home/halucina/dotfiles/rust-scripts/src/prelude.rs

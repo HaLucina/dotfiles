@@ -1,0 +1,67 @@
+/* ==========================================================================
+   custom.css : レイアウト＆スクロール制御本体（テキスト分離版）
+   ========================================================================= */
+
+@import "tabbar-text.css"; /* 👈 同じ階層のテキストファイルを合体させる */
+
+/* 1. 本物のタブやボタンを安全に透明化 */
+#tabs-container.right .tab-strip,
+#tabs-container.right .tab-position,
+#tabs-container.right .tab-wrapper,
+#tabs-container.right .newtab,
+#tabs-container.right .WorkspaceToolbarButton,
+#tabs-container.right .sync-and-trash-container,
+#tabs-container.right .button-toolbar {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* 2. 右側タブバーをオーバーレイ化（500px固定・Darkテーマ背景） */
+#tabs-subcontainer.right,
+#tabs-container.right,
+#tabs-tabbar-container.right {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    width: 500px !important; 
+    min-width: 500px !important;
+    max-width: 500px !important;
+    height: 100% !important;
+    background-color: var(--colorBg) !important; 
+    border-left: 1px solid var(--colorBorder) !important;
+    box-shadow: -15px 0 35px rgba(0, 0, 0, 0.5) !important; 
+    z-index: 999 !important;
+    
+    /* 中の文字のホイールスクロールを生かすために親の判定を通す */
+    pointer-events: auto !important; 
+}
+
+/* 3. ウェブ画面が左に押し出されるのを防ぎ、100%フル幅にする */
+.inner #webview-container {
+    margin-right: 0 !important;
+}
+
+/* 4. スクロール設定とフォントレイアウト（文字中身は @import 側から読み込み） */
+#tabs-container.right::before {
+    position: absolute !important;
+    top: 40px !important;
+    left: 40px !important; 
+    right: 40px !important; 
+    
+    /* 縦幅上限を決め、はみ出たらスクロールバーを自動で出す */
+    max-height: calc(100vh - 80px) !important; 
+    overflow-y: auto !important;                
+    
+    white-space: pre !important;
+    z-index: 999999 !important;
+    
+    /* 文字エリア上で確実にマウスホイールをキャッチする */
+    pointer-events: auto !important; 
+
+    color: var(--colorFg) !important;
+    font-family: "Noto Sans CJK JP", "DejaVu Sans Mono", "JetBrains Mono", monospace !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 2.2 !important;
+    letter-spacing: 0.8px !important;
+}
