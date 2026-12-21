@@ -1,0 +1,292 @@
+#!/usr/bin/env zsh
+
+setopt ERR_RETURN
+setopt NO_UNSET
+setopt PIPE_FAIL
+#
+# Load libraries
+use zsh::fzf
+
+# --------------------------------------------------
+# Constants
+# --------------------------------------------------
+
+RUST_ROOT="$HOME/dotfiles/rust-scripts"
+SRC_DIR="$RUST_ROOT/src/bin"
+TEMPLATE="$RUST_ROOT/template.rs"
+
+INSTALL_DIR="$HOME/dotfiles/scripts/.local/bin"
+
+ANDROID_TARGET="aarch64-linux-android"
+ANDROID_API="${ANDROID_API:-21}"
+ANDROID_OUT="$RUST_ROOT/dist/android-aarch64"
+
+# --------------------------------------------------
+# Utilities
+# --------------------------------------------------
+
+function usage() {
+    cat <<'EOF'
+Usage:
+  rust
+  rust <name>
+  rust new <name>
+  rust edit <name>
+  rust test
+  rust build
+  rust build <name>
+  rust build android
+  rust build android <name>
+EOF
+}
+
+function die() {
+    print -u2 -- "ERROR: $*"
+    return 1
+}
+
+function check_environment() {
+    [[ -d "$RUST_ROOT" ]] || die "Rust project not found: $RUST_ROOT"
+    [[ -d "$SRC_DIR" ]] || die "Source directory not found: $SRC_DIR"
+    [[ -f "$TEMPLATE" ]] || die "Template not found: $TEMPLATE"
+}
+
+function validate_name() {
+    local name="$1"
+
+    [[ "$name" =~ '^[a-zA-Z0-9_-]+$' ]] \
+        || die "Invalid script name: $name"
+}
+
+# --------------------------------------------------
+# Create
+# --------------------------------------------------
+
+function create_script() {
+    local name="$1"
+    local file="$SRC_DIR/$name.rs"
+
+    validate_name "$name"
+
+    if [[ -e "$file" ]]; then
+        die "Already exists: $file"
+    fi
+
+    cp "$TEMPLATE" "$file"
+
+    print -- "Created: $file"
+
+    nvim "$file"
+}
+
+# --------------------------------------------------
+# Edit
+# --------------------------------------------------
+
+function edit_script() {
+    local name="$1"
+    local file="$SRC_DIR/$name.rs"
+
+    validate_name "$name"
+
+    [[ -f "$file" ]] || die "Script not found: $file"
+
+    nvim "$file"
+}
+
+# --------------------------------------------------
+# Test
+# --------------------------------------------------
+
+function reset_test() {
+    local file="$SRC_DIR/test.rs"
+
+    cp "$TEMPLATE" "$file"
+
+    print -- "Reset: $file"
+
+    nvim "$file"
+}
+
+# --------------------------------------------------
+# fzf
+# --------------------------------------------------
+
+function select_script() {
+    local selected
+
+    selected=$(
+        lib_fzf_select_file \
+            "Rust scripts > " \
+            "rs" \
+            "$SRC_DIR"
+    ) || return 0
+
+    [[ -n "$selected" ]] || return 0
+
+    nvim -- "$selected"
+}
+# --------------------------------------------------
+# Build one
+# --------------------------------------------------
+
+function build_one() {
+    local name="$1"
+    local source="$SRC_DIR/$name.rs"
+    local binary="$RUST_ROOT/target/release/$name"
+    local destination="$INSTALL_DIR/$name.rs"
+
+    validate_name "$name"
+
+    [[ -f "$source" ]] || die "Script not found: $source"
+
+    cd "$RUST_ROOT"
+
+    cargo build --release --bin "$name" || return 1
+
+    install -Dm755 "$binary" "$destination"
+
+    print -- "Installed: $destination"
+}
+
+# --------------------------------------------------
+# Build all
+# --------------------------------------------------
+
+function build_all() {
+    local -a sources
+    local source
+    local name
+
+    sources=("$SRC_DIR"/*.rs(N))
+
+    (( ${#sources} > 0 )) || die "No Rust scripts found"
+
+    cd "$RUST_ROOT"
+
+    cargo build --release --bins || return 1
+
+    for source in "${sources[@]}"; do
+        name="${source:t:r}"
+
+        install -Dm755 \
+            "$RUST_ROOT/target/release/$name" \
+            "$INSTALL_DIR/$name.rs" \
+            || return 1
+
+        print -- "Installed: $INSTALL_DIR/$name.rs"
+    done
+}
+
+# --------------------------------------------------
+# Android build
+# --------------------------------------------------
+
+function build_android() {
+    local name="$1"
+    local ndk_bin
+    local linker
+
+    [[ -n "${ANDROID_NDK_HOME:-}" ]] \
+        || die "ANDROID_NDK_HOME is not set"
+
+    ndk_bin="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+    linker="$ndk_bin/aarch64-linux-android${ANDROID_API}-clang"
+
+    [[ -x "$linker" ]] || die "Android linker not found: $linker"
+
+    mkdir -p "$ANDROID_OUT"
+
+    cd "$RUST_ROOT"
+
+    if [[ "$name" == "all" ]]; then
+        cargo build --release --bins \
+            --target "$ANDROID_TARGET" \
+            --config "target.$ANDROID_TARGET.linker=\"$linker\"" \
+            || return 1
+
+        local -a sources
+        local source
+
+        sources=("$SRC_DIR"/*.rs(N))
+
+        for source in "${sources[@]}"; do
+            name="${source:t:r}"
+
+            install -Dm755 \
+                "$RUST_ROOT/target/$ANDROID_TARGET/release/$name" \
+                "$ANDROID_OUT/$name.rs" \
+                || return 1
+
+            print -- "Android binary: $ANDROID_OUT/$name.rs"
+        done
+    else
+        validate_name "$name"
+
+        [[ -f "$SRC_DIR/$name.rs" ]] \
+            || die "Script not found: $SRC_DIR/$name.rs"
+
+        cargo build --release --bin "$name" \
+            --target "$ANDROID_TARGET" \
+            --config "target.$ANDROID_TARGET.linker=\"$linker\"" \
+            || return 1
+
+        install -Dm755 \
+            "$RUST_ROOT/target/$ANDROID_TARGET/release/$name" \
+            "$ANDROID_OUT/$name.rs"
+
+        print -- "Android binary: $ANDROID_OUT/$name.rs"
+    fi
+}
+
+# --------------------------------------------------
+# Build dispatcher
+# --------------------------------------------------
+
+function build_command() {
+    case "$1" in
+        "")
+            build_all
+            ;;
+        android)
+            if [[ -n "${2:-}" ]]; then
+                build_android "$2"
+            else
+                build_android all
+            fi
+            ;;
+        *)
+            build_one "$1"
+            ;;
+    esac
+}
+
+# --------------------------------------------------
+# Main
+# --------------------------------------------------
+
+check_environment
+
+case "${1:-}" in
+    "")
+        select_script
+        ;;
+    new)
+        [[ -n "${2:-}" ]] || { usage; return 1 }
+        create_script "$2"
+        ;;
+    edit)
+        [[ -n "${2:-}" ]] || { usage; return 1 }
+        edit_script "$2"
+        ;;
+    test)
+        reset_test
+        ;;
+    build)
+        build_command "${2:-}" "${3:-}"
+        ;;
+    *)
+        create_script "$1"
+        ;;
+esac
+

@@ -1,0 +1,30 @@
+#compdef use
+_use() {
+    emulate -L zsh
+
+    print -u2 -- "DEBUG: _use called; CURRENT=$CURRENT; words=(${(j: :)words})"
+
+    # Complete only the first argument
+    (( CURRENT == 2 )) || return 0
+
+    local lib_dir="$HOME/.local/lib/zsh"
+    local file
+    local module
+
+    local -a candidates
+    local -a descriptions
+
+    # Load all Zsh libraries
+    candidates=('zsh')
+    descriptions=('Load all Zsh libraries')
+
+    # Discover individual libraries dynamically
+    for file in "$lib_dir"/*.zsh(N); do
+        module="${file:t:r}"
+
+        candidates+=("zsh::$module")
+        descriptions+=("Load $module library")
+    done
+
+    compadd -d descriptions -- "${candidates[@]}"
+}

@@ -2,6 +2,9 @@
 # 1. 補完システム（zstyle）と検索パス（fpath）の事前準備
 # =====================================================================
 
+# Remove duplicate entries from fpath
+typeset -U fpath
+#
 # 【公式ルール①】自作コマンドの補完ディレクトリを最優先で fpath に登録
 if [ -d "$HOME/.local/share/zsh/site-functions" ]; then
     fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
@@ -9,8 +12,8 @@ fi
 
 # 【公式ルール②】zstyle の設定ファイルを一括ループより前に単体で先行読み込み
 # (これにより、compinit が走る前にすべての補完スタイルが確定します)
-if [ -r "${HOME}/dotfiles/zsh/.shrc/completion.shrc" ]; then
-    source "${HOME}/dotfiles/zsh/.shrc/completion.shrc"
+if [ -r "${HOME}/dotfiles/zsh/.shrc/completion.zsh" ]; then
+    source "${HOME}/dotfiles/zsh/.shrc/completion.zsh"
 fi
 
 # =====================================================================
@@ -36,13 +39,13 @@ autoload -Uz compinit
 compinit
 
 # =====================================================================
-# 4. 残りの分割ファイル一括読み込み（completion.shrc 以外）
+# 4. 残りの分割ファイル一括読み込み（completion.sh 以外）
 # =====================================================================
 shrc_dir="${HOME}/dotfiles/zsh/.shrc"
 
-for shrc_file in "$shrc_dir"/*.shrc; do
+for shrc_file in "$shrc_dir"/*.zsh; do
     # completion.shrc は上で個別に読み込み済みなのでスキップする
-    [[ "$shrc_file" == */completion.shrc ]] && continue
+    [[ "$shrc_file" == */completion.zsh ]] && continue
     
     [ -r "$shrc_file" ] && source "$shrc_file"
 done

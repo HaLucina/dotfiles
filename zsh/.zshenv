@@ -24,3 +24,6 @@ export EDITOR=nvim
 
 # 文字コードの指定
 export LANG=ja_JP.UTF-8
+
+# Zsh library loader
+source "$HOME/.local/lib/zsh.zsh"
