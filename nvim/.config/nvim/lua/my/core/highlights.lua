@@ -1,9 +1,6 @@
 -- (~/dotfiles/readmes/toc_nvim.md)
 -- (~/dotfiles/readmes/toc_nvim.md #highlights-lua)
 
--- ============================================================================
---  Constants 
--- ============================================================================
 local hl_parameters = {
   Normal           = { bg = "none" },                 -- active window
   NormalNC         = { fg = "#666666", bg = "none" }, -- inactive window
@@ -19,9 +16,6 @@ local screen_update_events = {
   "WinLeave",
 }
 
--- ============================================================================
---  Helpers 
--- ============================================================================
 local function generate_inactive_hl_tbl()
   return vim.iter(vim.api.nvim_get_hl(0, {}))
     :filter(function(name) return name ~= "NormalNC" end)
@@ -39,9 +33,6 @@ local function render_appearance()
   vim.fn.matchadd("IdeographicSpace", "　")
 end
 
--- ============================================================================
---  Events 
--- ============================================================================
 do
   local set_inactive_hl   = generate_inactive_hl_tbl()
   local unset_inactive_hl = ""
@@ -64,7 +55,5 @@ do
   })
 end
 
--- ============================================================================
---  Initialize 
--- ============================================================================
 render_appearance()
+

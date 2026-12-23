@@ -1,7 +1,6 @@
 -- Documents
 -- (~/dotfiles/readmes/toc_nvim.md #ime-lua)
 
--- 実行環境を判定する関数
 local function detect_environment()
 	local env = {}
 	env.is_linux = vim.fn.has("unix") == 1 and vim.fn.has("wsl") ~= 1
