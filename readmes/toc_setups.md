@@ -1,4 +1,23 @@
-# setups — 設定・実装ガイド
+# Setups
+
+## 1. Overview
+
+dotfilesを利用した環境構築・初期セットアップを行うスクリプト群を管理する。
+
+## 2. Version / Environment
+
+| 項目 | 情報 |
+|---|---|
+| Shell | POSIX sh / Bash等（各ファイルで確認） |
+| Platform | Fedora / WSL等 |
+
+## 3. Directory Structure
+
+_元のTOCにはツリー情報がありません。必要に応じて追記する。_
+
+## 4. Implementation
+
+### Existing documentation / implementation notes
 
 ## 目的
 
@@ -304,3 +323,19 @@ setups/
 - ソースコードの処理変更を行った場合は、ファイル一覧・処理説明・キーマップ／設定値の説明も同時に更新する。
 - 相対リンクはこのREADMEが `readmes/` にあることを前提に `../<directory>/...` とする。
 - 外部由来のコード、生成物、バックアップは、必要性を確認せずにコメント削除・整形・置換しない。
+
+## 5. Usage
+
+既存文書内の操作手順・実行例を参照。
+
+## 6. References
+
+必要に応じて各ソース・ツールの公式資料を追加する。
+
+## 7. Change Log
+
+_既存内容を新しい構成に移行。_
+
+## 要確認事項
+
+- 既存の説明・パス・キーマップ・コマンドが現在のソースと一致するか確認する。

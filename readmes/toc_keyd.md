@@ -1,3 +1,30 @@
+# keyd
+
+## 1. Overview
+
+keydによるシステム全体のキーマップ設定を管理する。CapsLockをNavレイヤーへの切り替えに使い、ホームポジションを保ったまま移動やファンクションキー入力を行う構成。
+
+## 2. Version / Environment
+
+| 項目 | 情報 |
+|---|---|
+| Tool | keyd |
+| Configuration | `/etc/keyd/default.conf` 相当 |
+| Version | 要確認 |
+
+## 3. Directory Structure
+
+```text
+keyd/
+└── etc/
+    └── keyd/
+        └── default.conf
+```
+
+## 4. Implementation
+
+### [default.conf](../keyd/etc/keyd/default.conf)
+
 ソース（`keyd/etc/keyd/default.conf`）に基づき、READMEに記載する際に分かりやすい形式でキーマップの設定をまとめました。
 
 この設定の最大の特徴は、**CapsLockキーをナビゲーション層への切り替えスイッチ**として活用し、ホームポジションを崩さずにカーソル操作やファンクションキー入力を行えるようにしている点です。
@@ -42,3 +69,19 @@
 ---
 
 この内容をさらに詳しく分析したり、特定のセクション（例：インストール手順や詳細な設計思想）を強調した**カスタムレポート**を作成することも可能です。必要であればお申し付けください。
+
+## 5. Usage
+
+設定変更後の反映・再起動方法は利用環境に合わせて確認する。
+
+## 6. References
+
+- [keyd project](https://github.com/rvaiya/keyd)
+
+## 7. Change Log
+
+_キーマップ設定の概要を既存記述から移行。_
+
+## 要確認事項
+
+- 元文書に記載された各キー割り当てが、現在の `default.conf` と一致するか確認する。

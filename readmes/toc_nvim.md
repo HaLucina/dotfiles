@@ -1,63 +1,30 @@
 # Neovim
 
-まじで参考になるサイト[https://eiji.page/blog/tag/neovim/]
+## 1. Overview
 
+このディレクトリは、Neovimのユーザー設定を管理する。設定はLuaモジュールに分割し、エディタ本体の基本設定とプラグイン固有の設定を分離している。
 
----
+設定の読み込みは `init.lua` を起点とし、基本設定を `lua/my/core/`、プラグイン管理を `lua/my/lazy.lua`、個々のプラグイン設定を `lua/my/plugins/` に配置する構成。
 
-# 🛠 Neovim v0.11 移行＆プラグイン削減メモ
+このTOCは、ソースコードを読んでいる途中で各ファイル・関数の役割や実装理由を思い出し、必要に応じて公式ドキュメントへ移動するためのリファレンスとして使用する。
 
-## 1. 削減対象のプラグイン候補
-以下のプラグインは、Neovim v0.10/v0.11の標準機能で置き換え可能です。
+## 2. Version / Environment
 
-| カテゴリ | 削除可能なプラグイン | 移行先の標準機能 / 設定 |
-| :--- | :--- | :--- |
-| 補完 | `nvim-cmp` | blink.cmp |
-| 検索 | `telescope.nvim` | `:find`, `:terminal` + `fzf` |
-| 管理 | `mason.nvim` | OSのパッケージマネージャ (brew, apt等) |
+| 項目 | 情報 |
+|---|---|
+| Editor | Neovim |
+| Configuration language | Lua |
+| Plugin manager | lazy.nvim |
+| Plugin lock file | `lazy-lock.json` |
+| Neovim version | 要確認 |
 
----
+## 3. Directory Structure
 
-## 2. 実践：標準機能の活用テクニック
+### File Tree
 
-### C. Telescopeの代用（ミニマル検索）
-プラグインを使わず、`fzf` をフローティングウィンドウで呼び出す例：
-*   `:terminal fzf` を実行するだけでも十分高速。
-*   Luaで `vim.fn.termopen` を使い、選択結果を `edit` する関数を作れば自作Telescopeになる。
-
----
-
-## 3. 移行のステップ案
-1.  Level 1 (即実行可能): `comment.nvim` と `indent-blankline` を削除し、標準設定に置き換える。
-2.  Level 2 (学習が必要): `nvim-cmp` を無効化し、`CTRL-X` 系の補完操作に慣れる（または v0.11 の `lsp.completion` を試す）。
-3.  Level 3 (究極): `Telescope` を削除し、必要な時だけターミナルで `fzf` や `rg` を叩く運用に変える。
-
----
-
-## 4. 参考指針（哲学）
-*   Less is More: プラグインが減るほど、起動速度が上がり、本体のアップデートによる不具合（破壊的変更）の影響を受けにくくなる。
-*   UNIX哲学: 「1つのツールには1つのことをさせる」。検索は専用ツール（fzf/rg）に任せ、エディタはテキスト編集に集中させる。
-
-> 参考記事: [Neovim Config Without Plugins in 2025](https://boltless.me/posts/neovim-config-without-plugins-2025/)
-
-Neovim v0.11（開発版）をお使いであれば、LSP周りは非常に進化しており、ブログにあるような「プラグインなし」の運用はむしろ追い風です。Fedora環境であれば、パッケージ管理もしやすいですね。
-
-「使いこなせていないものを一度リセットしてシンプルにする」という方針で、具体的な移行ステップを解説します。
-
----
-
-https://eiji.page/blog/neovim-blink-cmp-intro/
-
-blink.cmpはNeovimの補完プラグインで、補完の表示や絞り込みが速いです。
-
-追加のプラグイン無しで「LSP」「バッファ」「パス」「コマンドライン」「スニペット」に対する補完ができます。
-プラグインを入れれば辞書やAIによる補完ソースを追加できます。さらに、nvim-cmpの補完ソースも使えます。
-
-キーマップの設定も簡潔に書けますし、カスタマイズも可能です。
-
-## File Tree
 <details>
-    
+<summary>Neovim configuration</summary>
+
 ```text
 .
 ├── init.lua
@@ -66,12 +33,12 @@ blink.cmpはNeovimの補完プラグインで、補完の表示や絞り込み�
     ├── err.md
     └── my
         ├── core
-        │   ├── functions.lua
-        │   ├── highlights.lua
-        │   ├── ime.lua
-        │   ├── init.lua
-        │   ├── keymaps.lua
-        │   └── options.lua
+        │   ├── functions.lua
+        │   ├── highlights.lua
+        │   ├── ime.lua
+        │   ├── init.lua
+        │   ├── keymaps.lua
+        │   └── options.lua
         ├── lazy.lua
         └── plugins
             ├── alpha.lua
@@ -88,7 +55,7 @@ blink.cmpはNeovimの補完プラグインで、補完の表示や絞り込み�
             ├── lazygit.lua
             ├── linting.lua
             ├── lsp
-            │   └── mason.lua
+            │   └── mason.lua
             ├── lualine.lua
             ├── nvim-cmp.lua
             ├── nvim-tree.lua
@@ -100,622 +67,667 @@ blink.cmpはNeovimの補完プラグインで、補完の表示や絞り込み�
             ├── vim-maximizer.lua
             └── which-key.lua
 ```
+
 </details>
 
 ## TOC
 
-1. [Entry Points](#entrypoints)
-  1. [init.lua](#initlua)
-  1. [lazy.nvim](#lazynvim)
-1. [Core Directory](#core-directory)
-  1. [bash](#bash)
-1. [Plugins](#plugins-directory)
-  1. [bash](#bash)
-  1. [chgkey](#chgkey)
-  1. [nvim](#nvim)
-  1. [obsidian](#obsidian)
-  1. [openbox](#openbox)
-  1. [vim](#vim)
-  1. [wsl](#wsl)
-  1. [zsh](#zsh)
+- [1. Overview](#1-overview)
+- [2. Version / Environment](#2-version--environment)
+- [3. Directory Structure](#3-directory-structure)
+- [4. Implementation](#4-implementation)
+  - [Entry Points](#entry-points)
+    - [init.lua](#initlua-entry)
+    - [lazy.lua](#lazy-lua)
+  - [Core](#core)
+    - [core/init.lua](#coreinitlua)
+    - [functions.lua](#functionslua)
+    - [highlights.lua](#highlightslua)
+    - [ime.lua](#imelua)
+    - [keymaps.lua](#keymapslua)
+    - [options.lua](#optionslua)
+  - [Plugins](#plugins)
+    - [plugins/init.lua](#pluginsinitlua)
+    - [alpha.lua](#alpha-lua)
+    - [auto-session.lua](#auto-sessionlua)
+    - [autopairs.lua](#autopairslua)
+    - [bufferline.lua](#bufferlinelua)
+    - [colorscheme.lua](#colorschemelua)
+    - [comment.lua](#commentlua)
+    - [dressing.lua](#dressinglua)
+    - [formatting.lua](#formattinglua)
+    - [gitsigns.lua](#gitsignslua)
+    - [indent-blankline.lua](#indent-blanklinelua)
+    - [lazygit.lua](#lazygitlua)
+    - [linting.lua](#lintinglua)
+    - [lsp/mason.lua](#lspmasonlua)
+    - [lualine.lua](#lualinelua)
+    - [nvim-cmp.lua](#nvim-cmplua)
+    - [nvim-tree.lua](#nvim-treelua)
+    - [surround.lua](#surroundlua)
+    - [telescope.lua](#telescopelua)
+    - [todo-comments.lua](#todo-commentslua)
+    - [treesitter.lua](#treesitterlua)
+    - [trouble.lua](#troublelua)
+    - [vim-maximizer.lua](#vim-maximizerlua)
+    - [which-key.lua](#which-keylua)
+- [5. Usage](#5-usage)
+- [6. References](#6-references)
+- [7. Change Log](#7-change-log)
+- [要確認事項](#要確認事項)
 
 ---
 
-## Entry Points
-### init.nvim  
-path:  
- - [nvim/init.lua](../nvim/.config/nvim/init.lua)
+## 4. Implementation
 
-目的と機能:  
- - Neovimの設定におけるエントリーポイント。具体的な設定は「Core」と「Plugins」の外部モジュールに分離して呼び出している。
+### Entry Points
 
-設定:  
- - 仕様変更が無い限り`require`関数で以下の通り呼び出すだけ。
-    ```lua
-    require("my.core")
-    require("my.lazy")
-    ```
- 
-### lazy.nvim  
-path:  
- - [nvim/lua/my/lazy.lua](../nvim/.config/nvim/lua/my/lazy.lua)
+<a id="initlua-entry"></a>
+#### `init.lua`
 
-目的と機能:  
- - Neovimのプラグインマネージャー。プラグインのインストール、更新、個別設定の管理を一括して行う。
+**Source:** [init.lua](../nvim/.config/nvim/init.lua)
 
-設定と操作:  
- - `:Lazy`と入力し、`Enter`を押すとlazy.nvimのUIが開く。
- - 不足しているプラグインをインストールするには、`大文字のI`を押す。
- - UIを閉じるには、`Q`を押します。
- - Neovimを再起動せずにプラグインをロードするには、`:Lazy reload <プラグイン名>`と入力。
+**What**
 
----
+Neovim設定のエントリーポイント。個別の設定を各モジュールに分離し、起動時に読み込む。
 
-## Core Directory
-options.lua や keymaps.lua など、プラグインに依存しないエディタ自体の基本設定。
+**How**
 
-### functions.lua  
-path:  
- - [nvim/lua/my/lazy.lua](../nvim/.config/nvim/lua/my/core/functions.lua)
-
-目的と機能:  
- - Neovimのプラグインマネージャー。プラグインのインストール、更新、個別設定の管理を一括して行う。
-
-設定と操作:  
- - `:Lazy`と入力し、`Enter`を押すとlazy.nvimのUIが開く。
- - 不足しているプラグインをインストールするには、`大文字のI`を押す。
- - UIを閉じるには、`Q`を押します。
- - Neovimを再起動せずにプラグインをロードするには、`:Lazy reload <プラグイン名>`と入力。
-
-### highlights.lua  
-path:  
- - [nvim/lua/my/lazy.lua](../nvim/.config/nvim/lua/my/core/highlights.lua)
-
-#### 目的と機能
-本スクリプトは、ウィンドウのフォーカス状態に応じた外観の動的制御、および全角スペースの可視化を目的とする。
-- フォーカス外ウィンドウのグレイアウト: カレントウィンドウ以外（非アクティブ）の全ハイライトを強制的に減色し、編集対象を視覚的に強調する。
-- 包括的なハイライト制御: 標準のSyntaxだけでなく、Tree-sitterやLSP Semantic Tokensを含むすべての表示要素を一括して制御対象とする。
-- 全角スペースの視覚化: 編集ミスを防ぐため、全角スペースを特定の背景色で常時ハイライトする。
-
-#### 設定と操作
-ソースコード内の各定義および関数の役割は以下の通り。
-- ハイライト定義 (highlights)
-  - NormalNC の文字色（#666666）を定義し、非アクティブ時のグレイアウト色として指定。
-  - 全角スペース（Zenkaku）やカラム強調（ColorColumn）の色彩設定を保持。
-- 動的リンク生成 (generate_winhl_str)
-  - 実行時に存在するすべてのハイライトグループをスキャンし、それらを NormalNC へリダイレクトするための設定文字列を作成する。
-  - Normal や WinBar など、グレイアウトから除外すべきグループをパターンマッチングでフィルタリングする。
-- 外観反映 (render_appearance)
-  - 定義されたハイライト色をシステムに登録する。
-  - matchadd を使用し、バッファ上の全角スペースに対して視覚効果を適用する。
-- 自動コマンド (autocmd)
-  - WinEnter / WinLeave: ウィンドウのフォーカス移動に合わせて winhighlight オプションを動的に書き換える。
-  - ColorScheme: ユーザーによるカラースキーム変更を検知し、グレイアウト用のグループリストを最新の状態に更新（再生成）する。    
-
-### ime.lua
-
-path:  
- - [nvim/lua/my/lazy.lua](../nvim/.config/nvim/lua/my/core/ime.lua)
-
-目的と機能:  
- - Neovimのプラグインマネージャー。プラグインのインストール、更新、個別設定の管理を一括して行う。
-
-設定と操作:  
- - `:Lazy`と入力し、`Enter`を押すとlazy.nvimのUIが開く。
- - 不足しているプラグインをインストールするには、`大文字のI`を押す。
- - UIを閉じるには、`Q`を押します。
- - Neovimを再起動せずにプラグインをロードするには、`:Lazy reload <プラグイン名>`と入力。
-
-### init.lua    
-path:  
- - [nvim/lua/my/lazy.lua](../nvim/.config/nvim/lua/my/core/init.lua)
-
-目的と機能:  
- - Neovimのプラグインマネージャー。プラグインのインストール、更新、個別設定の管理を一括して行う。
-
-設定と操作:  
- - `:Lazy`と入力し、`Enter`を押すとlazy.nvimのUIが開く。
- - 不足しているプラグインをインストールするには、`大文字のI`を押す。
- - UIを閉じるには、`Q`を押します。
- - Neovimを再起動せずにプラグインをロードするには、`:Lazy reload <プラグイン名>`と入力。
-
-### keymaps.lua  
-path:  
- - [nvim/lua/my/lazy.lua](../nvim/.config/nvim/lua/my/core/keymaps.lua)
-
-目的と機能:  
- - Neovimのプラグインマネージャー。プラグインのインストール、更新、個別設定の管理を一括して行う。
-
-設定と操作:  
- - `:Lazy`と入力し、`Enter`を押すとlazy.nvimのUIが開く。
- - 不足しているプラグインをインストールするには、`大文字のI`を押す。
- - UIを閉じるには、`Q`を押します。
- - Neovimを再起動せずにプラグインをロードするには、`:Lazy reload <プラグイン名>`と入力。
-
-Note:  
-- Why use `f.push_key_is`? <a name="keymap-lua"></a>
-  1. This is for operations where I need to pass `Keys` as an argument.
-  2. To achieve this, I'd normally have to write an anonymous function directly in the keymap command.
-     example: `vim.keymap.set('n', 'j', function() myfunc('j') end)`
-  3. Therefore, I created a wrapper function `push_key_is` to shorten and simplify this.
-- Usage of `f.push_key_is`
-  `f.push_key_is('Keys', f.myfunc)` is used when `f.myfunc` needs arguments (`Keys`).
-  The `f` prefix indicates that `myfunc` is defined within the `functions.lua` module.
-
-### options.lua  
-path:  
- - [nvim/lua/my/lazy.lua](../nvim/.config/nvim/lua/my/core/options.lua)
-
-目的と機能:  
- - Neovimのプラグインマネージャー。プラグインのインストール、更新、個別設定の管理を一括して行う。
-
-設定と操作:  
- - `:Lazy`と入力し、`Enter`を押すとlazy.nvimのUIが開く。
- - 不足しているプラグインをインストールするには、`大文字のI`を押す。
- - UIを閉じるには、`Q`を押します。
- - Neovimを再起動せずにプラグインをロードするには、`:Lazy reload <プラグイン名>`と入力。
-
-
-## Plugins Directory
-各プラグインごとの詳細設定。init.lua でこれらを一括読み込みする仕組み。
-
----
-
-### 1. Plugin Management Platform
-### plenary.nvim
-path:   
- - [lua/my/plugins/init.lua](../nvim/.config/nvim/lua/my/plugins/init.lua)
-
-目的と機能:  
- - Luaプラグインが共通で利用するユーティリティライブラリ。利用しているプラグインは以下の通り。
-   - lazygit.nvim
-   - Telescope
-   - todo-comments
-
----
-
-
-### 2. UI・外観改善
-### alpha.nvim
-path:  
- - [lua/my/plugins/alpha.nvim](../nvim/.config/nvim/lua/my/plugins/alpha.nvim)
-
-目的と機能:   
- - Neovimの起動時に表示されるグリーター（ダッシュボード）を設定します。
- 
-設定と操作:  
- - 遅延ロード: `VimEnter`イベントを使用し、Neovimの起動処理が完了した後にロードされます。
- - `alpha`モジュールと`dashboard`テーマを要求します。
- - ダッシュボードのヘッダーを設定します。
- - `alpha.nvim`が表示されたときに使用できるキーマップを設定します。
- - この特定のバッファでの折りたたみを無効にします。
- - `Q`: Neovimを終了します。
-
-
-### lualine.nvim
-path:    
- - [lua/my/plugins/lualine.lua](../nvim/.config/nvim/lua/my/plugins/lualine.lua)
-
-目的と機能:    
-- Neovimウィンドウの下部にあるステータスラインの見た目を改善。
-
-設定と操作:    
- - 依存関係: `nvim-web-devicons`が必要。
- - カスタムカラーと`lualine`テーマを定義できます。
- - テーマを`lualine.setup`に渡します。
- - モード（ノーマル、インサート、ビジュアル、コマンドライン、置換）に応じて色が変わります。
- - 非アクティブな分割画面の設定も可能です。
- - lazy.nvimとの統合: ステータスラインに保留中のプラグイン更新の数を表示します。`lazy.status`モジュールを使用し、`section X`をカスタマイズします。
-
-
-### smart-splits.lua
-path:   
- - [nvim/lua/my/plugins/smart-splits.lua](../nvim/.config/nvim/lua/my/plugins/smart-splits.lua)
-
-目的と機能:  
- - Neovim内の分割画面へ簡単に移動できるようする。
- - このプラグインにより「Neovim <-> WezTerm」の画面移動も出来るようにしている。
-
-設定と操作:  
- - `Ctrl + H`: 左のペインに移動。
- - `Ctrl + J`: 下のペインに移動。
- - `Ctrl + K`: 上のペインに移動。
- - `Ctrl + L`: 右のペインに移動。
-
-
-### tokyonight (カラースキーム)
-path: 
- - [lua/josean/plugins/color-scheme.lua](../nvim/.config/nvim/lua/josean/plugins/color-scheme.lua)
-
-目的と機能:  
- - Neovimのカラースキームを設定。ダークテーマにしたかっただけでオススメに出てきたこれを使ってみた。
-
-設定と操作:  
- - 他のプラグインより先にロードされるように`priorityを1000`に設定。
- - `config`フィールドに関数を渡し、その中で`vim.cmd("colorscheme TokyoNight")`を実行。
- - `style`を`Knight`に設定したり、`on_colors`フィールドを使用してカラースキームの色を修正できる。
-
----
-
-## 3. 検索・ナビゲーション
-
-### which-key
-path:   
- - [lua/my/plugins/which-key.lua](../nvim/.config/nvim/lua/my/plugins/which-key.lua)
-
-目的と機能:  
- - 設定で定義したキーマップ一覧を表示してくれる。例えばリーダーキー（Space）などを押した後に、次に押せるキーとその説明をポップアップ表示できる。
-
-設定と操作:  
- - `init`フィールドはNeovimの起動時に実行。
- - 初期UIにとって重要ではないため遅延ロード`VeryLazy`使用後にロード。
- - `timeout`を`true`、`timeoutlen`を`500ミリ秒`に待機時間を設定。
- - キーマップ定義には`description`フィールドを追加が必要。
- - リーダーキー（`Space`）を押すとした画面に利用可能なオプションが表示される。
-
-
-### telescope
-path:   
- - [lua/my/plugins/telescope.lua](../nvim/.config/nvim/lua/my/plugins/telescope.lua)
-
-目的と機能:  
- - プロジェクト全体でファイルやテキストを簡単に検索できるファジーファインダーです。右側にファイルプレビューが表示されます。
-
-設定と操作:  
- - 依存関係: `plenary`、`telescope-fzf-native`（ソートパフォーマンスを向上）、`nvim-web-devicons`（ファイルアイコン用）。
- - `path_display`を`smart`に設定し、パスの表示方法を変更して、ファイル名が長い場合でも識別しやすくします。
- - 挿入モード時のキーマッピングを設定します。
- - FCF拡張機能をロードしてソートパフォーマンスを向上させます。
- - `Space FS`: プロジェクト全体のテキストを検索します。
- - `Space FR`: 最近開いたファイルを検索します。
- - `Space FC`: カーソル下の現在の単語をプロジェクト全体で検索します。
- - `Space FT`: プロジェクト内のTODOコメントを検索します (todo-comments.nvimとの統合)。
- - `Ctrl + K`: 結果を上に移動します。
- - `Ctrl + J`: 結果を下に移動します。
- - `Ctrl + Q`: 選択した項目をQuickFixリストに送ります。
- - `Enter`: 検索結果のファイルを開きます。
- - `Ctrl + C`: Telescopeを閉じます。
- - `Tab`: 特定の検索結果を選択/選択解除します。
- - Telescopeでキーマップを出す
-
-  ```vim
-  :Telescope keymaps
-  ```
-
-そのまま `Ctrl + q` を叩く
-（画面が閉じ、代わりに画面の一番下に「文字のリスト」が並びます。これがQuickfixに転送された状態です）
-
-ファイルに書き出す
-
-```vim
-:cgetexpr getqflist()->map({_, v -> v.text}) | w keymaps.txt
-```
-
-もし頻繁にやりたいなら、`init.lua`（設定ファイル）に以下をコピペしておくと、`:SaveQuickfix` と打つだけで保存できるようになる。
+既存の構成では、主に次のモジュールを読み込む。
 
 ```lua
--- Quickfixの中身をファイルに保存するコマンドを作る
-vim.api.nvim_create_user_command('SaveQuickfix', function()
-    local qflist = vim.fn.getqflist()
-    local lines = {}
-    for _, item in ipairs(qflist) do
-        table.insert(lines, item.text)
-    end
-    vim.fn.writefile(lines, 'telescope_results.txt')
-    print("Saved to telescope_results.txt")
-end, {})
+require("my.core")
+require("my.lazy")
 ```
 
-これなら、`Ctrl + q` のあとに `:SaveQuickfix` と打つだけで完了。
+設定モジュールの追加・読み込み順を変更する場合は、このファイルを確認する。
 
+<a id="lazy-lua"></a>
+#### `lua/my/lazy.lua`
 
+**Source:** [lazy.lua](../nvim/.config/nvim/lua/my/lazy.lua)
 
-### auto-session.lua
+**What**
 
-path:  
-[lua/my/plugins/auto-session.lua](../nvim/.config/nvim/lua/my/plugins/auto-session.lua)
+lazy.nvimのセットアップを行う。プラグインの取得・ロードと、プラグイン設定の読み込みを管理する。
 
-- 目的: Neovimを閉じて特定のプロジェクトでの作業を停止した後でも、Neovimのセッションを簡単に復元できるようにします。セッションは定期的に自動保存されます。
-- 設定と操作:  
- - セッションを自動的に復元したくない場合は、`auto_restore_enabled`を`false`に設定します。
- - 無視したいディレクトリを指定できます。
-- キーマップ (リーダーキー Space と W プレフィックス - workspace の略):
- - `Space WS`: 現在のセッションを手動で保存します。
- - `Space WR`: セッションを復元します。
-- 機能: 現在の作業ディレクトリごとに機能します。
+**How**
 
+- プラグイン管理画面は `:Lazy` で開く。
+- 既存メモでは、UI上で `I` を押して不足プラグインをインストールし、`Q` で閉じる操作を記録している。
+- プラグインの再読み込み方法などは、使用中のlazy.nvimのバージョンと実際のUIで再確認する。
 
-### bufferline.nvim
-path:  
- - [lua/my/plugins/bufferline.lua](../nvim/.config/nvim/lua/my/plugins/bufferline.lua)
+### Core
 
-目的と機能:    
- - タブの見た目を改善します。
+`lua/my/core/` は、プラグインに依存しないNeovim本体の基本設定や共通処理をまとめる。
 
-設定と操作:  
- - 依存関係: `nvim-web-devicons`が必要です。
- - `mode`を`tabs`に設定し、Neovimのデフォルトのタブ機能を保持します。
- - `separator_style`を`slant`に設定します。
+<a id="coreinitlua"></a>
+#### `lua/my/core/init.lua`
 
+**Source:** [core/init.lua](../nvim/.config/nvim/lua/my/core/init.lua)
 
-### dressing.nvim
-path:  
- - [lua/my/plugins/dressing.nvim](../nvim/.config/nvim/lua/my/plugins/dressing.nvim)
-目的と機能:  
-- UIの改善に役立ちます。例えば、ファイルの名前変更時の入力ボックスの見た目を良くします。
-- 遅延ロード: `VeryLazy`イベントを使用します。初期UIにとって重要ではないため、後でロードされます。
+**What**
 
-設定と操作:    
- - ファイルエクスプローラーで`R`を押してファイル名を変更すると、入力ボックスの表示が変わります。
- - LSPの修正に関するUIも改善されます。
+Core配下の設定モジュールをまとめて読み込むためのモジュール。
 
-### vim-maximizer
-path:    
- - [lua/my/plugins/vim-maximizer.lua](../nvim/.config/nvim/lua/my/plugins/vim-maximizer.lua)
+**How**
 
-目的と機能:    
- - 分割されたウィンドウを最大化できるようにします。
+`require("my.core")` から呼び出される。読み込み対象や順序を変更するときに確認する。
 
-設定と操作:    
- - 遅延ロード: 定義されたキーマップが実行されたときにロードされます。
- - `Space SM`: 現在の分割ウィンドウを最大化します。再度押せば元のサイズに戻す。
+<a id="functionslua"></a>
+#### `lua/my/core/functions.lua`
 
+**Source:** [functions.lua](../nvim/.config/nvim/lua/my/core/functions.lua)
 
-### nvim-treesitter
+**What**
 
-path:  
- - [lua/my/plugins/nvim-treesitter.lua](../nvim/.config/nvim/lua/my/plugins/nvim-treesitter.lua)
+複数の設定から利用する独自関数をまとめる。
 
-目的と機能:    
- - 構文ハイライト、インデント他の機能を提供します。構文ツリーにアクセスできます。
+**Why**
 
-設定と操作:  
- - 遅延ロード: `BufReadPre`と`BufNewFile`イベントを使用します。これは、既存のファイルを開くか新しいファイルを作成する場合にのみtreesitterが必要なためです。
- - ビルド: プラグインがインストールまたは更新されるたびに`TSUpdate`を実行します。これにより、言語パーサーも更新されます。
- - 依存関係: `nvim-ts-autotag`（タグの自動閉じ機能用）。
- - ファイルの構文ハイライトを有効にします。
- - インデント動作を有効にします。
- - `nvim-ts-autotag`プラグインによる自動タグ付けを有効にします。
- - `ensure_installed`フィールドに、treesitterが自動的にインストールする言語パーサーのリストを追加します。これは、Web開発関連の言語（HTML、CSS、JavaScript、TypeScript、TSX、Vue、Svelte、Markdown）およびその他の言語（Bash、Lua、JSON、Yaml）をサポートします。
- - `incremental_selection`を有効にし、そのためのキーマップを設定します。
- - `:inspect tree`: 構文ツリーを表示し、カーソル移動に合わせて現在のノードをハイライトします。
- - `Ctrl + Space`: ノードを選択し、再度押すとその親も選択するなど、増分選択を行います。
- - 自動タグ付け: H1タグなどを追加すると、自動的にタグが閉じられます。
+キーマップなどから呼び出す処理を共通化し、同じ処理や無名関数を各所に重複して書かずに済むようにする。
 
-### indent-blankline.nvim
-path:  
- - [lua/my/plugins/which-key.lua](../nvim/.config/nvim/lua/my/plugins/which-key.lua)
+**How**
 
-目的と機能:    
--  インデントガイドを追加します。
-- 遅延ロード: オープンバッファのコンテキスト内で適用されるため、イベント（`BufEnter`、`BufNewFile`、`BufRead`など）で遅延ロードされます。
-- 設定と操作:   インデントガイドに使用する特定の文字を指定します。Tree-sitterの助けを借りて、カーソルの現在のスコープもハイライトします。
+既存メモには `push_key_is` について、引数 `Keys` を関数へ渡すためのラッパーとして利用する説明がある。
 
-### nvim-cmp
-path:    
- - [lua/my/plugins/nvim-cmp.lua](../nvim/.config/nvim/lua/my/plugins/nvim-cmp.lua)
+```lua
+f.push_key_is('Keys', f.myfunc)
+```
 
-目的:
-- Neovimで入力中に自動補完の候補を表示します。
-- 遅延ロード: `InsertEnter`イベントでロードされます。これにより、挿入モードに入ったときにのみプラグインがロードされます。
+`f` は `functions.lua` モジュール内で定義した関数を示すための参照名として使われている。実際の引数や戻り値は現行ソースを確認する。
 
-設定と操作:  
- - 依存関係:
- - `cmp_buffer`: 現在のバッファ内のテキストに対する補完ソース。
- - `cmp_path`: ファイルシステムパスに対する補完ソース。
- - `LuaSnip`: スニペットエンジン。
- - `cmp_luasnip`: `LuaSnip`用の補完ソース。
- - `friendly-snippets`: さまざまな言語に役立つスニペットのセット。
- - `lspkind.nvim`: VS Codeのようなピクトグラムを自動補完に表示するため。
- - `cmp-nvim-lsp`: LSP機能との統合のため。
- - `cmp`、`luasnip`、`lspkind`モジュールを要求します。
- - `friendly-snippets`プラグインからスニペットをロードし、補完で利用できるようにします。
- - `cmp.setup`を呼び出して`nvim-cmp`を構成し、補完の動作を設定します。
- - `LuaSnip`をスニペットに使用するように設定します。
- - 補完メニューで使用できるキーマップのリストを追加します。
- - 補完ソースのリストを指定します（LSP、`LuaSnip`、現在のバッファからのテキスト、ファイルシステムパス）。これらを置く順序は優先順位を示します。
- - `lspkind.nvim`を使用して、VS Codeのようなピクトグラムを設定します。
- - `Ctrl + J`: 候補を下に移動します。
- - `Ctrl + K`: 候補を上に移動します。
- - `Ctrl + E`: 補完を中止します。
- - `Ctrl + Space`: 補完メニューを開きます。
- - `Enter`: 候補を選択します。
- - `Ctrl + F`: プレビューを下にスクロールします。
- - `Ctrl + B`: プレビューを上にスクロールします。
+<a id="highlightslua"></a>
+#### `lua/my/core/highlights.lua`
 
-### nvim-autopairs
+**Source:** [highlights.lua](../nvim/.config/nvim/lua/my/core/highlights.lua)
 
-path:    
- - [lua/my/plugins/nvim-autopairs.lua](../nvim/.config/nvim/lua/my/plugins/nvim-autopairs.lua)
+**What**
 
-目的と機能:    
-  ― 自動閉じペア機能（波括弧、角括弧、丸括弧、引用符）を追加します。
+ウィンドウのフォーカス状態に応じた外観の制御と、全角スペースの可視化を行う。
 
-設定と操作:  
- - 遅延ロード: 挿入モードに入ったときにロードされます。
- - 依存関係: 自動補完と連携するために`nvim-cmp`を使用します。
- - `nvim-autopairs`プラグインを要求し、`autopairs.setup`を呼び出します。
- - Tree-sitterとの相互作用を設定します。
- - `nvim-cmp`を要求し、`nvim-autopairs`と補完が連携するようにします。
- - 開き波括弧（`{`）を入力すると、自動的に閉じ波括弧（`}`）が追加されます。
- - 角括弧（`[]`）、丸括弧（`()`）、二重引用符（`""`）、単一引用符（`''`）でも同様に機能します。
+**How**
 
-### comment.nvim
-path:  
- - [lua/my/plugins/comment.lua](../nvim/.config/nvim/lua/my/plugins/comment.lua)
+既存メモに記録されている処理：
 
-目的と機能:    
- - コードをコメントアウトする機能を提供します。
+- 非アクティブウィンドウの表示を暗くするため、`NormalNC` などのハイライトを利用する。
+- `generate_winhl_str` は、ハイライトグループを調べ、`winhighlight` に設定する文字列を生成する。
+- `render_appearance` はハイライト定義を反映し、`matchadd` で全角スペースを強調する。
+- `WinEnter` / `WinLeave` に応じてウィンドウのハイライト設定を切り替える。
+- `ColorScheme` 発生時に、カラースキーム変更後のハイライトグループを再確認する。
 
-設定と操作:  
-- 遅延ロード: 新しいバッファを開くか、既存のファイルのバッファを開いたときにロードされます。
-- 依存関係: `nvim-ts-context-commentstring`（TSXおよびJSXコードを適切にコメントアウトするため）。
- - `comment.nvim`プラグインと`nvim-ts-context-commentstring`の統合に必要なモジュールを要求します。
- - `comment.setup`を呼び出してプラグインを構成し、`pre_hook`フィールドで`nvim-ts-context-commentstring`との統合を設定します。
- - `GC`に続けてモーション（例: `G`でファイルの終わりまで、`2J`で2行下まで）を使用すると、コードがコメントアウトされます。
- - `GCC`: 現在の行をコメントアウトします。
+**Notes**
 
-### todo-comments.nvim
-path:  
- - [lua/my/plugins/todo-comments.lua](../nvim/.config/nvim/lua/my/plugins/todo-comments.lua)
+上記は既存TOCに残されていた説明に基づく。関数名・イベント・現在の実装が一致しているかは現行ソースで確認する。
 
-目的と機能:    
-- TODOコメントを管理します。特定のキーワード（TODO、HACK、BUG）をハイライトします。
-- 遅延ロード: バッファのコンテキスト内で必要とされるため、イベントで遅延ロードされます。
-- 依存関係: `plenary`が必要です。
+<a id="imelua"></a>
+#### `lua/my/core/ime.lua`
 
-設定と操作:  
- -  `todo_comments.setup`を呼び出してプラグインを構成します。
- - `]T`: 次の最も近いTODOコメントに移動します。
- - `[T`: 前の最も近いTODOコメントに移動します。
- - Telescopeとの統合: `leader FT`キーマップを追加して、プロジェクト内のTODOコメントを検索します。
- - `TODO:`、`HACK:`、`BUG:`などのキーワード（TODOはすべて大文字でコロンを続ける）を使用すると、プラグインによって認識され、ハイライトされます。
- - `Space XT` (Troubleプラグイン) でプロジェクト内のTODOを表示することもできます。
+**Source:** [ime.lua](../nvim/.config/nvim/lua/my/core/ime.lua)
 
-### nvim-surround
-path:  
- - [lua/my/plugins/surround.lua](../nvim/.config/nvim/lua/my/plugins/surround.lua)
+**What**
 
-目的と機能:    
- - 周囲の記号（引用符、括弧、タグなど）を追加するのに役立ちます。
+IME（日本語入力など）の状態に関係する設定・処理を置くファイルと考えられる。
 
-設定と操作:  
- - 遅延ロード: 他のプラグインと同様のイベントでロードされます。
- - `config`を`true`に設定すると、デフォルトで`lazy.nvim`がプラグインを要求し、`setup`関数を呼び出します。
- - `YS` (You Surround) + モーション（例: `IW`）+ 周囲の文字（例: `"`）: テキストを囲みます。
- - `DS` (Delete Surround) + 周囲の文字: 周囲の記号を削除します。
- - `CS` (Change Surround) + 古い周囲の文字 + 新しい周囲の文字: 周囲の記号を変更します。
- - `DST` (Delete Surround Tag): 周囲のタグを削除します。
- - `YST` (You Surround Tag) + モーション + `T` + タグ名: 周囲のタグを追加します。
- - `CST` (Change Surround Tag) + 古いタグ + 新しいタグ: タグを変更します。
-- 機能: 波括弧、丸括弧、角括弧、二重引用符、単一引用符、タグなどの一般的な周囲の文字で機能します。
+**Notes**
 
-### mason.nvim
-path:  
- - [lua/my/plugins/lsp/mason.lua](../nvim/.config/nvim/lua/my/plugins/lsp/mason.lua)
+既存TOCには別ファイルの説明が誤って重複していたため、具体的な動作・利用API・切り替え条件は未確認。現行ソースを確認して追記する。
 
-目的と機能:    
- - 作業する言語のLSP機能（言語サーバー、リンター、フォーマッター）を有効にするために必要なものをインストールします。
+<a id="keymapslua"></a>
+#### `lua/my/core/keymaps.lua`
 
-設定と操作:    
- - 依存関係:
- - `mason-lspconfig.nvim`: 言語サーバーのインストールと設定を容易にします。
- - `mason-tool-installer.nvim`: 言語サーバー以外のもの（リンターやフォーマッターなど）を自動的にインストールするのに役立ちます。
- - UIの見た目を少し変更し、パッケージがインストール済み、保留中、アンインストール済みの場合の記号（チェックマーク、矢印、X）を設定します。
- - `mason-lspconfig`を構成します。
- - `ensure_installed`リストに、Masonが自動的にインストールする言語サーバーのリストを含めます。
- - `:Mason`: Mason UIを開きます。
- - `2`: 言語サーバーのみを表示します。
- - `4`: 利用可能なリンターを表示します。
- - `5`: 利用可能なフォーマッターを表示します。
- - `I`: 手動でインストールします。
- - `X`: インストールしたものを削除します。
+**Source:** [keymaps.lua](../nvim/.config/nvim/lua/my/core/keymaps.lua)
 
-### nvim-lspconfig (言語サーバープロトコル)
-path:  
- - [lua/my/plugins/which-key.lua](../nvim/.config/nvim/lua/my/plugins/which-key.lua)
+**What**
 
-目的と機能:    
--  言語サーバーを構成するためのプラグインです。
-- 設定と操作:  
-- 遅延ロード: バッファ内にいるときにのみLSPが必要なため、イベントで遅延ロードされます。Masonの後に設定する必要があるため、これも重要です。
-- 依存関係:
- - `cmp-nvim-lsp`: 自動補完と言語サーバーを統合するため。
- - `nvim-lsp-file-operations`: ファイル名が変更されたときにインポートを修正するなどの機能を追加します。
- - `neodev.nvim`: Neovimの設定で作業しているときに、Lua言語サーバーのLSP機能を向上させます。
- - `LSPAttach`イベントで自動的に実行されるロジック（autocmd）を設定し、LSPクライアントがバッファにアタッチされたときにのみ利用可能なキーマップを定義します。
- - `cmp-nvim-lsp.default_capabilities`に`capabilities`変数を設定して自動補完を有効にします。
- - サインカラムの診断シンボル（エラー、警告、ヒント、情報）を変更します。
- - `MasonLSPconfig.setup_handlers`を使用して、言語サーバーを特定のデフォルト方法で自動的に構成します。
- - 特定の言語サーバー（Svelte、GraphQL、Emmet、Luaなど）のカスタム設定を追加できます。Lua言語サーバーがNeovim設定で作業しているときに`vim`グローバル変数を認識するように設定できます。
-- キーマップ (LSPクライアントがバッファにアタッチされている場合にのみ利用可能):
- - `GR` (Go References): カーソル下のLSP参照をTelescopeで検索します。
- - `GD` (Go Definition): 定義にジャンプします。
- - `GT` (Go Type Definition): 型定義にジャンプします。
- - `]D`: 次の診断エラーにジャンプします。
- - `[D`: 前の診断エラーにジャンプします。
- - `Space CA`: コードアクション（修正候補）を表示します。このUIはdressingプラグインによるものです。
- - `Space RN`: 変数をスマートに名前変更します（ファイル内のすべてのインスタンスが変更されます）。
- - `K`: カーソル下のドキュメントを表示します。
- - `Space RS`: 言語サーバーを再起動します。
-- ファイル設定と操作:   `nvim-lsp-file-operations`プラグインのおかげで、ファイル名が変更されるとインポートが更新されます（例: `nvim-tree`で`R`を使用）。
-- マンソンファイルのうまくいく方法がうまくうきいいいい
-- `kokokara # oaiihgakj cd cdko`
+Neovim本体およびプラグインに関するキーマップを定義する。
 
-### trouble.nvim
-path:  
- - [lua/my/plugins/trouble.lua](../nvim/.config/nvim/lua/my/plugins/trouble.lua)
+**Why**
 
-目的: 
- - LSPとの連携を非常に便利にするプラグインです。
+キーマップを一か所に集約し、操作と説明を把握しやすくする。
 
-設定と操作:    
-- 遅延ロード: 特定のキーマップが実行されたときにロードされます。
-- 依存関係: `nvim-web-devicons`、`todo-comments.nvim`。
-- キーマップ (リーダーキー Space と X プレフィックス):
- - `Space XX`: trouble UIをトグルします。
- - `Space XW`: プロジェクト全体のすべての診断（エラー、警告など）を表示します。
- - `Space XD`: 現在のバッファの診断のみを表示します。
- - `Space XT`: プロジェクトのTODOを表示します。
+**How**
 
-### nvim-lint (リンティング)
-path:  
- - [lua/my/plugins/linting.lua](../nvim/.config/nvim/lua/my/plugins/linting.lua)
+既存メモには `push_key_is` を使う理由として、キー入力を関数の引数として渡す際に、キーマップごとに無名関数を書く冗長さを減らすことが記録されている。
 
-目的と機能:     
- - コードのリンティングを行います。
+例：
 
-設定と操作:  
-- 遅延ロード: バッファ内でロードされます。
- - `linters_by_ft`フィールドに、ファイルタイプごとに使用するリンターを指定します（例: Web開発関連ファイルタイプにはESLint、PythonファイルにはPylint）。
- - `autocmd`グループを作成し、`BufEnter`、`BufWritePost`、`InsertLeave`イベントでリンティング機能をトリガーするように設定します。
-- キーマップ: `leader L` (`Space L`): リンティングを手動でトリガーします。
-- インストール: リンターは`mason.nvim`と`mason-tool-installer.nvim`を介してインストールされます。
-- 設定と操作:  
- - リンティングエラーは、最大化された分割画面に診断として表示されます。
- - `]D`: エラーを順に移動します。
- - `Space XD` (Troubleプラグイン): 現在のドキュメントまたはバッファのリンティングエラーを表示できます。
+```lua
+vim.keymap.set('n', 'j', function() myfunc('j') end)
+```
 
-### gitsigns.nvim
-path:  
- - [lua/my/plugins/gitsigns.lua](../nvim/.config/nvim/lua/my/plugins/gitsigns.lua)
+このような記述を共通関数で短くする意図がある。現在のキーマップ一覧や各キーの割り当ては、[全キーマップ一覧](toc_ALLKeyMap.md)も参照する。
 
-目的と機能:    
- - Neovim内でGitと連携し、新しい行、削除された行、変更された行（ハンク）を表示します。
+**References**
 
-設定と操作:   
- - この`gitsigns`プラグインと連携するためのキーマップが定義されています。
- - キーマップ (リーダーキー Space と H プレフィックス - hunk / Git の略):
- - 遅延ロード: バッファのコンテキスト内でのみ必要とされるため、ロードされます。
- - `]+H`: 次のGitハンクに移動します。
- - `[+H`: 前のGitハンクに移動します。
- - `Space HS`: 現在のハンクをステージングします。
- - `Space HU`: 現在のハンクのステージングを解除します。
- - `Space HR`: 現在のハンクをリセットします。
- - `Space H+大文字のR`: バッファ全体の変更をリセットします。
- - `Space H+大文字のS`: バッファ全体の変更をステージングします。
- - `Space HB`: 現在の行のGit blame（変更者）を表示します。
- - `Space H+大文字のB`: ホバーするたびに各行のGit blameを表示し始めます。
- - `Space HD`: ファイルと元のファイルとの差分を新しい分割画面で表示します。
- - テキストオブジェクト: ハンクのテキストオブジェクトを設定することもできます。
+- [Neovim Lua Guide - Mapping](https://neovim.io/doc/user/lua.html#lua-guide-mappings)
 
-### lazygit.nvim
-path:  
-[lua/my/plugins/lazygit.lua](../nvim/.config/nvim/lua/my/plugins/lazygit.lua)
+<a id="optionslua"></a>
+#### `lua/my/core/options.lua`
 
-目的と機能:    
- - Neovim内でLazyGit (Git用のTUI) を使用できるようにします。
- - LazyGit自体は別途インストールする必要があります（例: Homebrewで`brew install jesseduffield/lazygit/lazygit`）。
+**Source:** [options.lua](../nvim/.config/nvim/lua/my/core/options.lua)
 
-設定と操作:  
- - 遅延ロード: 特定のコマンドやキーマップが実行されたときにプラグインがロードされます。
- - 依存関係: `plenary`。
- - `leader LG` (`Space LG`): `lazygit`コマンドを実行してUIを開きます。
- - `A`: 変更をステージングまたはアンステージングします。
- - `C`: コミットメッセージを書き込みます。
- - `Q`: UIを閉じます。
+**What**
+
+Neovimの標準オプションを設定する。
+
+**Notes**
+
+既存TOCにはlazy.nvimの説明が誤って重複していたため、具体的なオプションと設定理由は未確認。現行ソースを確認して追記する。
+
+### Plugins
+
+`lua/my/plugins/` には、プラグインの宣言や個別設定を配置する。プラグインの読み込み方式・依存関係・設定内容は各ファイルを参照する。
+
+<a id="pluginsinitlua"></a>
+#### `lua/my/plugins/init.lua`
+
+**Source:** [plugins/init.lua](../nvim/.config/nvim/lua/my/plugins/init.lua)
+
+**What**
+
+プラグイン定義をまとめるためのファイル。既存メモでは `plenary.nvim` が共通ユーティリティライブラリとして挙げられている。
+
+**Notes**
+
+現行ファイルがプラグイン一覧の集約・読み込みをどのように行っているか、また `plenary.nvim` の依存関係が現在も有効かは要確認。
+
+<a id="alpha-lua"></a>
+#### `lua/my/plugins/alpha.lua`
+
+**Source:** [alpha.lua](../nvim/.config/nvim/lua/my/plugins/alpha.lua)
+
+**What**
+
+既存メモでは、Neovim起動時のダッシュボード（グリーター）を表示する設定として説明されている。
+
+**How**
+
+以前のメモには `VimEnter` によるロード、ヘッダーやダッシュボードテーマ、ダッシュボード上のキーマップ設定が記録されている。
+
+**Notes**
+
+現在のプラグイン設定・ロードイベント・キー操作は現行ソースで確認する。
+
+<a id="auto-sessionlua"></a>
+#### `lua/my/plugins/auto-session.lua`
+
+**Source:** [auto-session.lua](../nvim/.config/nvim/lua/my/plugins/auto-session.lua)
+
+**What**
+
+既存メモでは、作業ディレクトリごとのNeovimセッション保存・復元を行うプラグインとして説明されている。
+
+**How**
+
+以前のメモに記録されているキーマップ：
+
+- `Space WS`：セッションを保存。
+- `Space WR`：セッションを復元。
+
+**Notes**
+
+自動復元の有効・無効や除外ディレクトリなど、現在の設定値は現行ソースで確認する。
+
+<a id="autopairslua"></a>
+#### `lua/my/plugins/autopairs.lua`
+
+**Source:** [autopairs.lua](../nvim/.config/nvim/lua/my/plugins/autopairs.lua)
+
+**What**
+
+既存メモでは、括弧や引用符などの閉じ文字を自動入力するプラグイン設定として説明されている。
+
+**Notes**
+
+以前のメモではnvim-cmpやTree-sitterとの連携が記録されている。現在の依存関係・設定内容は現行ソースで確認する。
+
+<a id="bufferlinelua"></a>
+#### `lua/my/plugins/bufferline.lua`
+
+**Source:** [bufferline.lua](../nvim/.config/nvim/lua/my/plugins/bufferline.lua)
+
+**What**
+
+既存メモでは、バッファ／タブの表示を整えるプラグイン設定として説明されている。
+
+**Notes**
+
+以前のメモには `mode = "tabs"` や `nvim-web-devicons` への依存が記録されている。現在の設定は現行ソースで確認する。
+
+<a id="colorschemelua"></a>
+#### `lua/my/plugins/colorscheme.lua`
+
+**Source:** [colorscheme.lua](../nvim/.config/nvim/lua/my/plugins/colorscheme.lua)
+
+**What**
+
+カラースキーム関連の設定を管理する。
+
+**Notes**
+
+旧メモにはTokyoNightの利用や優先ロード設定が記録されているが、現在のファイル名・使用テーマと一致するかは未確認。
+
+<a id="commentlua"></a>
+#### `lua/my/plugins/comment.lua`
+
+**Source:** [comment.lua](../nvim/.config/nvim/lua/my/plugins/comment.lua)
+
+**What**
+
+既存メモでは、コードのコメントアウトを支援するプラグイン設定として説明されている。
+
+**How**
+
+以前のメモには `GCC`（現在行のコメント切り替え）や `GC` とモーションを組み合わせる操作が記録されている。
+
+**Notes**
+
+旧メモにあるプラグイン名やキー操作が現行設定と一致するか確認する。
+
+<a id="dressinglua"></a>
+#### `lua/my/plugins/dressing.lua`
+
+**Source:** [dressing.lua](../nvim/.config/nvim/lua/my/plugins/dressing.lua)
+
+**What**
+
+既存メモでは、入力UIや選択UIなどNeovimの標準UIを改善するプラグイン設定として説明されている。
+
+**Notes**
+
+以前のメモではファイル名変更時の入力UIやLSPのコードアクションUIへの利用が記録されている。現在の設定を確認する。
+
+<a id="formattinglua"></a>
+#### `lua/my/plugins/formatting.lua`
+
+**Source:** [formatting.lua](../nvim/.config/nvim/lua/my/plugins/formatting.lua)
+
+**What**
+
+フォーマッター関連の設定を管理する。
+
+**Notes**
+
+使用するフォーマッター、ファイルタイプごとの対応、実行タイミング、Masonとの連携は未確認。現行ソースを確認して追記する。
+
+<a id="gitsignslua"></a>
+#### `lua/my/plugins/gitsigns.lua`
+
+**Source:** [gitsigns.lua](../nvim/.config/nvim/lua/my/plugins/gitsigns.lua)
+
+**What**
+
+既存メモでは、Gitの変更行（hunk）をサインカラムなどに表示し、変更単位の操作を可能にするプラグイン設定として説明されている。
+
+**How**
+
+以前のメモに記録されている操作例：
+
+- `] + H` / `[ + H`：次／前のhunkへ移動。
+- `Space HS` / `Space HU`：hunkをステージ／ステージ解除。
+- `Space HR`：hunkをリセット。
+- `Space HB`：行のblameを表示。
+- `Space HD`：差分を表示。
+
+**Notes**
+
+上記のキー割り当ては既存メモ由来。実際のキー表記・割り当ては現行ソースと [全キーマップ一覧](toc_ALLKeyMap.md) で確認する。
+
+<a id="indent-blanklinelua"></a>
+#### `lua/my/plugins/indent-blankline.lua`
+
+**Source:** [indent-blankline.lua](../nvim/.config/nvim/lua/my/plugins/indent-blankline.lua)
+
+**What**
+
+既存メモでは、インデントガイドを表示するプラグイン設定として説明されている。
+
+**Notes**
+
+Tree-sitterを利用したスコープ強調について旧メモに記録がある。現在の設定・イベントは現行ソースで確認する。
+
+<a id="lazygitlua"></a>
+#### `lua/my/plugins/lazygit.lua`
+
+**Source:** [lazygit.lua](../nvim/.config/nvim/lua/my/plugins/lazygit.lua)
+
+**What**
+
+既存メモでは、Neovim内からLazyGitのTUIを起動するためのプラグイン設定として説明されている。
+
+**How**
+
+旧メモには `Space LG` でLazyGitを起動する操作が記録されている。LazyGit本体は別途インストールが必要。
+
+**Notes**
+
+現在のコマンド・キーマップ・依存関係を確認する。
+
+<a id="lintinglua"></a>
+#### `lua/my/plugins/linting.lua`
+
+**Source:** [linting.lua](../nvim/.config/nvim/lua/my/plugins/linting.lua)
+
+**What**
+
+リンター関連の設定を管理する。
+
+**How**
+
+以前のメモには、ファイルタイプごとのリンター指定と、`BufEnter` / `BufWritePost` / `InsertLeave` などのイベントでリンティングを実行する構成が記録されている。
+
+**Notes**
+
+旧メモには `Space L` による手動実行、Mason経由のインストールが記載されている。現在の設定を確認する。
+
+<a id="lspmasonlua"></a>
+#### `lua/my/plugins/lsp/mason.lua`
+
+**Source:** [lsp/mason.lua](../nvim/.config/nvim/lua/my/plugins/lsp/mason.lua)
+
+**What**
+
+既存メモでは、LSPサーバーや開発用ツールのインストール・管理にMasonを利用する設定として説明されている。
+
+**How**
+
+以前のメモに記録されている操作：
+
+- `:Mason`：MasonのUIを開く。
+- `I`：選択したツールをインストール。
+- `X`：インストール済みツールを削除。
+
+**Notes**
+
+旧メモでは `mason-lspconfig.nvim` や `mason-tool-installer.nvim` との連携が記録されている。現在の依存関係・設定方法は現行ソースで確認する。
+
+<a id="lualinelua"></a>
+#### `lua/my/plugins/lualine.lua`
+
+**Source:** [lualine.lua](../nvim/.config/nvim/lua/my/plugins/lualine.lua)
+
+**What**
+
+既存メモでは、Neovimのステータスラインをカスタマイズするプラグイン設定として説明されている。
+
+**Notes**
+
+以前のメモにはモード別カラー、非アクティブウィンドウ、lazy.nvimの更新状態表示などが記録されている。現在の設定を確認する。
+
+<a id="nvim-cmplua"></a>
+#### `lua/my/plugins/nvim-cmp.lua`
+
+**Source:** [nvim-cmp.lua](../nvim/.config/nvim/lua/my/plugins/nvim-cmp.lua)
+
+**What**
+
+既存メモでは、入力補完候補を表示・選択するnvim-cmpの設定として説明されている。
+
+**How**
+
+旧メモに記録されている操作例：
+
+- `Ctrl + J` / `Ctrl + K`：候補を上下に移動。
+- `Ctrl + E`：補完を中止。
+- `Ctrl + Space`：補完メニューを開く。
+- `Enter`：候補を確定。
+
+以前のメモではLSP、バッファ、パス、LuaSnipなどを補完ソースとして挙げている。
+
+**Notes**
+
+過去のメモにはblink.cmpへの移行検討もある。現在nvim-cmpを継続利用しているか、lockファイルと現行設定を確認する。
+
+<a id="nvim-treelua"></a>
+#### `lua/my/plugins/nvim-tree.lua`
+
+**Source:** [nvim-tree.lua](../nvim/.config/nvim/lua/my/plugins/nvim-tree.lua)
+
+**What**
+
+ファイルツリー関連の設定を管理する。
+
+**Notes**
+
+旧TOCには個別の説明がなかったため、表示方法・キーマップ・ファイル操作時の連携は未確認。
+
+<a id="surroundlua"></a>
+#### `lua/my/plugins/surround.lua`
+
+**Source:** [surround.lua](../nvim/.config/nvim/lua/my/plugins/surround.lua)
+
+**What**
+
+既存メモでは、テキストの周囲に括弧・引用符・タグなどを追加、削除、変更するプラグイン設定として説明されている。
+
+**How**
+
+旧メモに記録されている操作の概略：
+
+- `ys`：モーションで指定したテキストを囲む。
+- `ds`：周囲の記号を削除。
+- `cs`：周囲の記号を変更。
+
+**Notes**
+
+実際のキーマップ・対応対象はプラグインのバージョンと現行設定で確認する。
+
+<a id="telescopelua"></a>
+#### `lua/my/plugins/telescope.lua`
+
+**Source:** [telescope.lua](../nvim/.config/nvim/lua/my/plugins/telescope.lua)
+
+**What**
+
+既存メモでは、ファイル・文字列・バッファなどを絞り込んで検索するファジーファインダーとして説明されている。
+
+**How**
+
+以前のメモに記録されているキーマップ例：
+
+- `Space FS`：プロジェクト内の文字列検索。
+- `Space FR`：最近開いたファイル。
+- `Space FC`：カーソル下の単語を検索。
+- `Space FT`：TODOコメントを検索。
+
+検索結果をQuickfixへ送った後、`:cgetexpr` や `:SaveQuickfix` コマンドでファイルに保存する手順も旧メモに記録されている。
+
+**Notes**
+
+旧メモには `plenary.nvim` や `telescope-fzf-native` などの依存関係が記載されている。現在の依存関係・キー割り当ては現行ソースで確認する。
+
+<a id="todo-commentslua"></a>
+#### `lua/my/plugins/todo-comments.lua`
+
+**Source:** [todo-comments.lua](../nvim/.config/nvim/lua/my/plugins/todo-comments.lua)
+
+**What**
+
+既存メモでは、`TODO` / `HACK` / `BUG` などのコメントを強調表示・検索するプラグイン設定として説明されている。
+
+**How**
+
+旧メモに記録されている操作例：
+
+- `]T` / `[T`：次／前のTODOコメントへ移動。
+- TelescopeやTroubleとの連携で一覧表示。
+
+**Notes**
+
+現在のキーワード・キーマップ・連携先を確認する。
+
+<a id="treesitterlua"></a>
+#### `lua/my/plugins/treesitter.lua`
+
+**Source:** [treesitter.lua](../nvim/.config/nvim/lua/my/plugins/treesitter.lua)
+
+**What**
+
+既存メモでは、構文解析を利用したハイライトやインデントなどを提供するTree-sitter関連の設定として説明されている。
+
+**How**
+
+以前のメモには、パーサーのインストール対象、`TSUpdate`、増分選択、`:inspect tree` などが記録されている。
+
+**Notes**
+
+現在のプラグイン構成・設定APIは現行ソースと利用中のnvim-treesitterのバージョンで確認する。
+
+<a id="troublelua"></a>
+#### `lua/my/plugins/trouble.lua`
+
+**Source:** [trouble.lua](../nvim/.config/nvim/lua/my/plugins/trouble.lua)
+
+**What**
+
+既存メモでは、診断やTODOなどを一覧表示するUIとして説明されている。
+
+**How**
+
+旧メモに記録されているキーマップ例：
+
+- `Space XX`：Trouble UIを切り替える。
+- `Space XW`：ワークスペース全体の診断。
+- `Space XD`：現在のバッファの診断。
+- `Space XT`：TODO一覧。
+
+**Notes**
+
+現在のTroubleのバージョン・コマンド・キーマップを確認する。
+
+<a id="vim-maximizerlua"></a>
+#### `lua/my/plugins/vim-maximizer.lua`
+
+**Source:** [vim-maximizer.lua](../nvim/.config/nvim/lua/my/plugins/vim-maximizer.lua)
+
+**What**
+
+既存メモでは、現在の分割ウィンドウを最大化し、再実行で元のサイズへ戻すプラグイン設定として説明されている。
+
+**How**
+
+旧メモに `Space SM` の操作が記録されている。現行の割り当てはソースで確認する。
+
+<a id="which-keylua"></a>
+#### `lua/my/plugins/which-key.lua`
+
+**Source:** [which-key.lua](../nvim/.config/nvim/lua/my/plugins/which-key.lua)
+
+**What**
+
+既存メモでは、リーダーキーなどを押した後に続けて入力できるキーマップを表示するプラグイン設定として説明されている。
+
+**How**
+
+以前のメモには、キーマップに `desc` / descriptionを設定し、which-keyに操作説明を表示させる運用が記録されている。
+
+**Notes**
+
+現在の遅延ロード方式・timeout設定・表示内容は現行ソースで確認する。
+
+## 5. Usage
+
+- Neovimを起動すると、`init.lua` からCoreとプラグイン管理の設定が読み込まれる。
+- プラグイン管理画面は `:Lazy` から開く。
+- キーマップの全体像は [toc_ALLKeyMap.md](toc_ALLKeyMap.md) を参照する。
+- 個別の設定内容や動作を確認するときは、ImplementationのSourceリンクから該当Luaファイルを開く。
+
+## 6. References
+
+- [Neovim Documentation](https://neovim.io/doc/user/)
+- [Neovim Lua Guide](https://neovim.io/doc/user/lua-guide.html)
+- [lazy.nvim Documentation](https://lazy.folke.io/)
+- [Neovim関連記事（eiji.page）](https://eiji.page/blog/tag/neovim/)
+- [Neovim Config Without Plugins in 2025](https://boltless.me/posts/neovim-config-without-plugins-2025/)
+- [blink.cmp紹介記事（eiji.page）](https://eiji.page/blog/neovim-blink-cmp-intro/)
+- [Neovim設定の参考動画：How I Setup Neovim To Make It AMAZING in 2024](https://www.youtube.com/watch?v=JcE_F1nLqCg)
+
+## 7. Change Log
+
+### 2026-12-23
+
+- TOCを共通テンプレートに沿って再構成。
+- Implementationを機能単位ではなくソースファイル単位に整理。
+- File Treeを折りたたみ可能な形式で掲載。
+- TOC内のリンクを、このファイル内の見出しへ移動するリンクに統一。
+- 既存メモの内容を可能な範囲で引き継ぎ、現行ソースとの整合性が不明な内容を要確認事項へ分離。
+
+## 要確認事項
+
+以下はアップロードされた既存TOCとFile Treeからは確定できないため、現行のNeovim設定ファイルを確認して修正する。
+
+1. Neovimの実使用バージョン。
+2. `lua/my/core/ime.lua` の具体的な機能・利用API。
+3. `lua/my/core/options.lua` の設定項目と採用理由。
+4. `lua/my/core/functions.lua` の現行関数一覧、特に `push_key_is` の実際のシグネチャ・戻り値。
+5. `lua/my/plugins/init.lua` がプラグイン定義をどのように集約しているか。`plenary.nvim` の依存関係が現行でも正しいか。
+6. 各プラグインの現在のバージョン、ロード条件、依存関係、キー割り当て。既存TOCの操作説明は古い可能性がある。
+7. `nvim-cmp` を現在も使用しているか。blink.cmpへの移行メモは検討段階の情報として残っている。
+8. 以前のメモにあったNeovim v0.11標準機能への移行・プラグイン削減案を、今後も検討事項として残すか。
+9. 旧メモに登場する `smart-splits.lua`、TokyoNight、`nvim-lspconfig` などは、現在のFile Treeに同名の設定ファイルがない。削除済み・統合済み・記録違いのいずれかを確認する。
+10. 既存メモにあった `nvim-lspconfig` の説明は `which-key.lua` を参照していたため、実際のLSP設定がどこにあるか確認する。
 
 ---
 
-## Reference
-[How I Setup Neovim To Make It AMAZING in 2024: The Ultimate Guide - Josean Martinez](https://www.youtube.com/watch?v=JcE_F1nLqCg)
+> このTOC内の説明は、既存のドキュメントに残されていた情報を整理したもの。現行ソースを直接確認できていない項目は、確定情報として扱わず「要確認事項」に残している。

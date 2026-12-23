@@ -1,4 +1,26 @@
-# Rust Scripts — Fedora Rustスクリプト環境
+# Rust Scripts
+
+## 1. Overview
+
+Rustを日常的なスクリプト・CLIツールの実装に利用するための開発環境。Cargoプロジェクトをdotfiles内で管理し、必要な実行バイナリをコマンドとして利用する。
+
+## 2. Version / Environment
+
+| 項目 | 情報 |
+|---|---|
+| OS | Fedora Linux（主な開発環境） |
+| Language | Rust |
+| Build / Package | Cargo |
+| Shell | zsh |
+| Editor | Neovim |
+
+## 3. Directory Structure
+
+_元のTOCにはツリー情報がありません。必要に応じて追記する。_
+
+## 4. Implementation
+
+### Existing documentation / implementation notes
 
 ## 1. 概要
 
@@ -498,3 +520,19 @@ Android側にRust開発環境を構築することを前提とせず、PC側で�
 - [Rust Scripting Part 2 — axlefublr](https://axlefublr.github.io/rust-scripting-pt-2/)
 
 この環境は、Rustを単に学習するためだけでなく、日常のCLI環境や自動化を少しずつRust中心に再構築していくための基盤として運用する。
+
+## 5. Usage
+
+既存文書内の操作手順・実行例を参照。
+
+## 6. References
+
+必要に応じて各ソース・ツールの公式資料を追加する。
+
+## 7. Change Log
+
+_既存内容を新しい構成に移行。_
+
+## 要確認事項
+
+- 既存の説明・パス・キーマップ・コマンドが現在のソースと一致するか確認する。

@@ -1,6 +1,19 @@
-# File tree
+# WSL
 
-```
+## 1. Overview
+
+WSL環境で利用する設定ファイルやWindows連携用スクリプトを管理する。
+
+## 2. Version / Environment
+
+| 項目 | 情報 |
+|---|---|
+| Environment | WSL |
+| Shell / Tools | 要確認 |
+
+## 3. Directory Structure
+
+```text
  wsl
 ├──  bin
 │   └──  open-settings-location.sh
@@ -8,6 +21,10 @@
 ├──  dircolors_src
 └──  settings.json
 ```
+
+## 4. Implementation
+
+### Existing notes
 
 #### open-settings-location.sh
 Purpose of the file: 
@@ -46,3 +63,18 @@ Reference:
 
 #### settings.json
 
+## 5. Usage
+
+既存文書に記載された操作方法・使用例を参照。
+
+## 6. References
+
+必要に応じて公式ドキュメントを追加する。
+
+## 7. Change Log
+
+_既存の説明を新しい構成に移行。_
+
+## 要確認事項
+
+- 既存の説明・ファイルパス・コマンドが現行環境と一致するか確認する。
