@@ -1,0 +1,7 @@
+# Package repositories
+
+# DNF repository definitions
+dnf = []
+
+# Flatpak remote definitions
+flatpak = []

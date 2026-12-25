@@ -1,0 +1,202 @@
+# Fedora DNF packages
+# Packages selected for personal environment management.
+
+[[packages]]
+name = "asusctl"
+purpose = "ASUS製ノートPCのハードウェア機能を管理する"
+reason = ""
+
+[[packages]]
+name = "asusctl-rog-gui"
+purpose = "asusctlをGUIから操作する"
+reason = ""
+
+[[packages]]
+name = "autocorr-ja"
+purpose = "LibreOffice向け日本語オートコレクト辞書"
+reason = ""
+
+[[packages]]
+name = "bat"
+purpose = "catの代替。シンタックスハイライト付きでファイルを表示する"
+reason = ""
+
+[[packages]]
+name = "clippy"
+purpose = "Rustコードの静的解析・Lintを行う"
+reason = ""
+
+[[packages]]
+name = "dnf-plugins-core"
+purpose = "DNFの機能を拡張するプラグイン集"
+reason = ""
+
+[[packages]]
+name = "evtest"
+purpose = "Linuxの入力デバイスイベントを確認する"
+reason = ""
+
+[[packages]]
+name = "fd-find"
+purpose = "findの代替。シンプルで高速なファイル検索を行う"
+reason = ""
+
+[[packages]]
+name = "fzf"
+purpose = "曖昧検索による対話的な候補選択を行う"
+reason = ""
+
+[[packages]]
+name = "gcc"
+purpose = "C言語のコンパイラ"
+reason = ""
+
+[[packages]]
+name = "gcc-c++"
+purpose = "C++言語のコンパイラ"
+reason = ""
+
+[[packages]]
+name = "gh"
+purpose = "GitHubをCLIから操作する"
+reason = ""
+
+[[packages]]
+name = "git"
+purpose = "バージョン管理システム"
+reason = ""
+
+[[packages]]
+name = "ibus-mozc"
+purpose = "IBus向け日本語入力エンジン"
+reason = ""
+
+[[packages]]
+name = "jetbrains-mono-fonts-all"
+purpose = "JetBrains Monoフォントファミリー"
+reason = ""
+
+[[packages]]
+name = "lazygit"
+purpose = "Git操作を行うターミナルUI"
+reason = ""
+
+[[packages]]
+name = "langpacks-core-ja"
+purpose = "日本語の基本言語パック"
+reason = ""
+
+[[packages]]
+name = "langpacks-fonts-ja"
+purpose = "日本語フォント関連の言語パック"
+reason = ""
+
+[[packages]]
+name = "langpacks-ja"
+purpose = "日本語言語サポート"
+reason = ""
+
+[[packages]]
+name = "libreoffice-help-ja"
+purpose = "LibreOfficeの日本語ヘルプ"
+reason = ""
+
+[[packages]]
+name = "libreoffice-langpack-ja"
+purpose = "LibreOfficeの日本語言語パック"
+reason = ""
+
+[[packages]]
+name = "lsd"
+purpose = "lsの代替。色やアイコンを使ってファイル一覧を表示する"
+reason = ""
+
+[[packages]]
+name = "make"
+purpose = "Makefileに基づいてビルド作業を自動化する"
+reason = ""
+
+[[packages]]
+name = "man-pages-ja"
+purpose = "日本語のLinuxマニュアルページ"
+reason = ""
+
+[[packages]]
+name = "neovim"
+purpose = "拡張性の高いテキストエディタ"
+reason = ""
+
+[[packages]]
+name = "rust-analyzer"
+purpose = "Rust向けLanguage Server。補完や定義ジャンプなどを提供する"
+reason = ""
+
+[[packages]]
+name = "rustfmt"
+purpose = "Rustコードのフォーマットを行う"
+reason = ""
+
+[[packages]]
+name = "stow"
+purpose = "シンボリックリンクを使って設定ファイルを管理・配置する"
+reason = ""
+
+[[packages]]
+name = "supergfxctl"
+purpose = "ASUS製ノートPCのGPUモードを管理する"
+reason = ""
+
+[[packages]]
+name = "vivaldi-stable"
+purpose = "ChromiumベースのWebブラウザ"
+reason = ""
+
+[[packages]]
+name = "wezterm"
+purpose = "タブやペインなどを備えたターミナルエミュレータ"
+reason = ""
+
+[[packages]]
+name = "xdotool"
+purpose = "X11環境でマウス・キーボード操作を自動化する"
+reason = ""
+
+[[packages]]
+name = "yazi"
+purpose = "ターミナル上で動作するファイルマネージャー"
+reason = ""
+
+[[packages]]
+name = "zoxide"
+purpose = "移動履歴を利用したディレクトリ移動を行う"
+reason = ""
+
+[[packages]]
+name = "zsh"
+purpose = "コマンドラインシェル"
+reason = ""
+
+[[packages]]
+name = "fuse-libs"
+purpose = "FUSE関連の共有ライブラリ"
+reason = ""
+
+[[packages]]
+name = "libevdev-devel"
+purpose = "libevdevを利用するソフトウェアの開発用ファイル"
+reason = ""
+
+[[packages]]
+name = "systemd-devel"
+purpose = "systemd関連ソフトウェアの開発用ファイル"
+reason = ""
+
+[[packages]]
+name = "systemd-oomd-defaults"
+purpose = "systemd-oomdの標準設定"
+reason = ""
+
+[[packages]]
+name = "udisks2-btrfs"
+purpose = "udisks2のBtrfs対応"
+reason = ""

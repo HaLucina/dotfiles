@@ -1,0 +1,11 @@
+# Flatpak applications
+
+[[packages]]
+name = "ONLYOFFICE Desktop Editors"
+id = "org.onlyoffice.desktopeditors"
+observed_version = "10.0.0"
+branch = "stable"
+installation = "system"
+origin = ""
+purpose = "Office文書の作成・編集"
+reason = ""

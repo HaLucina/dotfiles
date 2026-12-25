@@ -1,0 +1,88 @@
+\# Fedora system information
+
+\# Observed environment information. Not all values are installation requirements.
+
+
+
+\[os]
+
+name = "Fedora Linux"
+
+version = "43"
+
+release\_type = "stable"
+
+edition = "Workstation"
+
+variant\_id = "workstation"
+
+architecture = "x86\_64"
+
+support\_end = "2026-12-02"
+
+
+
+\[kernel]
+
+observed\_version = "7.0.10-101.fc43.x86\_64"
+
+
+
+\[shell]
+
+path = "/bin/zsh"
+
+
+
+\[tools.dnf]
+
+version = "5.2.18.0"
+
+
+
+\[tools.flatpak]
+
+version = "1.16.6"
+
+
+
+\[tools.rust]
+
+rustc = "1.93.1"
+
+cargo = "1.93.1"
+
+
+
+\[tools.dnf.plugins]
+
+builtin = \[
+
+&#x20;   "builddep",
+
+&#x20;   "changelog",
+
+&#x20;   "config-manager",
+
+&#x20;   "copr",
+
+&#x20;   "needs\_restarting",
+
+&#x20;   "repoclosure",
+
+&#x20;   "repomanage",
+
+&#x20;   "reposync",
+
+]
+
+
+
+libdnf = \[
+
+&#x20;   "expired-pgp-keys",
+
+&#x20;   "notify\_packagekit",
+
+]
+
