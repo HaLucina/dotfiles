@@ -6,25 +6,27 @@ Linux環境および関連する実行環境の設定・ソフトウェア・管
 
 各環境で使用するソフトウェアや設定ファイルについて、導入理由・導入方法・設定内容・復元方法などを記録し、環境の把握と再構築を容易にすることを目的とする。
 
+特にFedora環境については、現在のPCの状態を把握・管理するとともに、別のPCやOS再インストール後に必要なソフトウェアや設定を再構築できるようにする。
+
 ### Managed Environments
 
-| Directory                        | Environment  | Purpose                                             |
-| -------------------------------- | ------------ | --------------------------------------------------- |
-| [`fedora/`](../system/fedora/)   | Fedora Linux | 現在使用しているFedora環境の棚卸し・管理・再構築    |
-| [`wsl/`](../system/wsl/)         | WSL          | WSL固有の設定およびWindows連携用スクリプトの管理    |
-| [`lubuntu/`](../system/lubuntu/) | Lubuntu      | 過去に使用していたLubuntu環境の設定資産の保存・管理 |
+| Directory | Environment | Purpose |
+| --- | --- | --- |
+| [`fedora/`](../system/fedora/) | Fedora Linux | 現在使用しているFedora環境の棚卸し・管理・再構築 |
+| [`wsl/`](../system/wsl/) | WSL | WSL固有の設定およびWindows連携用スクリプトの管理 |
+| [`lubuntu/`](../system/lubuntu/) | Lubuntu | 過去に使用していたLubuntu環境の設定資産の保存・管理 |
 
 各環境の目的や管理方法は異なるため、必ずしも共通の構成・管理方式には統一しない。
 
 ## 2. Version / Environment
 
-| 項目                     | 情報                        |
-| ------------------------ | --------------------------- |
-| Host OS                  | Fedora Linux                |
-| Repository               | `~/dotfiles/system/`        |
-| Management               | Git                         |
+| 項目 | 情報 |
+| --- | --- |
+| Host OS | Fedora Linux |
+| Repository | `~/dotfiles/system/` |
+| Management | Git |
 | Configuration Management | GNU Stow / Scripts / Manual |
-| Automation               | Rust（将来的に導入予定）    |
+| Automation | Rust（将来的に導入予定） |
 
 各環境の詳細なバージョン・利用ツールは、それぞれの管理記録に記載する。
 
@@ -33,7 +35,16 @@ Linux環境および関連する実行環境の設定・ソフトウェア・管
 ```text
 system/
 ├── fedora/
-│   └── README.md
+│   ├── system.toml
+│   ├── packages/
+│   │   ├── dnf.toml
+│   │   ├── flatpak.toml
+│   │   └── cargo.toml
+│   ├── repositories/
+│   │   └── repositories.toml
+│   ├── settings/
+│   │   └── settings.toml
+│   └── scripts/
 │
 ├── wsl/
 │   ├── bin/
@@ -71,26 +82,171 @@ system/
 
 現在使用しているFedora環境を対象とした管理プロジェクト。
 
+単なるインストール履歴の保存ではなく、現在の環境を把握し、今後も使用したいソフトウェアや設定を管理することを目的とする。
+
+また、管理情報を別のPCでも利用できるようにし、必要なソフトウェアや設定を再構築できる状態を目指す。
+
 #### Objectives
 
-- インストール済みソフトウェアの棚卸し
-- ソフトウェアの導入元・導入方法の記録
-- 導入した理由や用途の記録
-- 設定ファイル・環境設定の管理
-- 別環境や再インストール後に同じ環境を再構築できるようにする
-- 現在の環境と管理記録との差分を確認できるようにする
+- 現在のOS・システム環境の情報を記録する。
+- インストール済みソフトウェアを棚卸しする。
+- 今後も使用するソフトウェアを管理対象として選定する。
+- ソフトウェアの導入元・導入方法を記録する。
+- ソフトウェアの用途・導入理由を記録する。
+- システム設定・環境設定を管理する。
+- 別環境や再インストール後に必要な環境を再構築できるようにする。
+- 現在の環境と管理情報との差分を確認できるようにする。
+
+#### Management Policy
+
+Fedora環境の管理では、次の2つを区別する。
+
+1. **現在の環境情報**
+   - 現在のOSやカーネル、各種ツールのバージョンなど。
+   - 現在のPCに何が導入されているかを把握するための情報。
+   - 現在の状態を記録するものであり、別PCに同じバージョンを強制するためのものではない。
+
+2. **再構築するための管理情報**
+   - 今後も使用したいソフトウェア。
+   - ソフトウェアの導入方法や取得元。
+   - 再構築に必要なシステム設定や環境設定。
+   - 別PCで環境を構築するときに参照する情報。
+
+現在インストールされているものをすべて再構築対象にするわけではない。OSの標準構成や依存パッケージなど、個別に管理する必要がないものは管理対象から除外する。
+
+#### Configuration Management
+
+ホームディレクトリ内のアプリケーション設定と、システム環境の管理は分離する。
+
+| Management Target | Location / Method | Purpose |
+| --- | --- | --- |
+| Application Configuration | `~/dotfiles/` 内の各設定ディレクトリ | Neovim、WezTerm、zshなどの設定ファイル管理 |
+| Configuration Deployment | GNU Stow | ホームディレクトリへのシンボリックリンク作成 |
+| Software Installation | `system/fedora/packages/` | DNF・Flatpak・Cargoなどによるソフトウェア導入情報の管理 |
+| Repository Management | `system/fedora/repositories/` | パッケージ取得元・リポジトリの管理 |
+| System Settings | `system/fedora/settings/` | OS・システムレベルの設定管理 |
+| Environment Information | `system/fedora/system.toml` | 現在の環境情報の記録 |
+| Automation | `system/fedora/scripts/` | 環境管理・再構築用スクリプト |
+
+GNU Stowで管理するホームディレクトリの設定と、Gitで管理する環境情報・インストール情報・スクリプトを混同しない。
+
+`system/` 全体をGNU Stowの対象にはしない。
+
+#### Directory / File Details
+
+##### `system.toml`
+
+現在使用しているFedora環境の基本情報を記録する。
+
+記録対象の例：
+
+- OS名・バージョン・エディション
+- アーキテクチャ
+- カーネルバージョン
+- 使用しているシェル
+- DNF・Flatpak・Rustなどのツール情報
+
+このファイルは現在の環境を把握するためのスナップショットとして扱う。
+
+別PCでの再構築時に、記録されたOSやカーネルのバージョンをそのまま固定することは目的としない。
+
+##### `packages/dnf.toml`
+
+DNFで管理するソフトウェアの情報を記録する。
+
+記録対象の例：
+
+- パッケージ名
+- 用途
+- 導入理由
+
+現在インストールされているパッケージのうち、今後も使用したいものを選定して登録する。
+
+##### `packages/flatpak.toml`
+
+Flatpakで管理するアプリケーションの情報を記録する。
+
+記録対象の例：
+
+- アプリケーション名
+- アプリケーションID
+- ブランチ
+- インストール方式
+- 用途
+- 導入理由
+
+##### `packages/cargo.toml`
+
+Cargoで導入するRust製CLIツールなどの情報を記録する。
+
+記録対象の例：
+
+- パッケージ名
+- 用途
+- 導入理由
+
+##### `repositories/repositories.toml`
+
+ソフトウェアの取得元となるリポジトリやリモートの情報を記録する。
+
+記録対象の例：
+
+- DNFリポジトリ
+- Flatpakリモート
+- リポジトリのURLや識別情報
+- 有効・無効の状態
+
+パッケージの再構築に必要な取得元を把握できるようにする。
+
+##### `settings/settings.toml`
+
+システムレベルの設定情報を記録する。
+
+記録対象の例：
+
+- OS・システム関連の設定
+- 環境変数
+- システムサービス
+- その他、再構築に必要な設定
+
+NeovimやWezTermなど、ホームディレクトリ内のアプリケーション設定は既存のdotfiles側で管理する。
+
+##### `scripts/`
+
+環境の調査・確認・再構築などに使用するスクリプトを管理する。
+
+将来的にはRust製CLIツールから利用することも想定する。
 
 #### Planned Management Targets
 
-| Category        | Examples                                 |
-| --------------- | ---------------------------------------- |
-| DNF             | Fedoraのパッケージ管理                   |
-| Flatpak         | GUIアプリケーション                      |
-| Cargo           | Rust製CLIツール                          |
-| npm             | Node.js関連ツール                        |
+| Category | Examples |
+| --- | --- |
+| DNF | Fedoraのパッケージ管理 |
+| Flatpak | GUIアプリケーション |
+| Cargo | Rust製CLIツール |
+| npm | Node.js関連ツール |
 | Manual / GitHub | 手動導入・GitHubから取得したソフトウェア |
-| Source Build    | ソースコードからビルドしたソフトウェア   |
-| Configuration   | 設定ファイル・環境変数など               |
+| Source Build | ソースコードからビルドしたソフトウェア |
+| Configuration | 設定ファイル・環境変数など |
+
+管理対象や導入方法は、実際に使用しているソフトウェアを確認しながら追加する。
+
+すべてのカテゴリを最初から用意する必要はなく、必要になったものから管理対象に加える。
+
+#### Reconstruction Flow
+
+別PCや再インストール後の環境構築では、次の手順を想定する。
+
+1. Fedoraをインストールする。
+2. dotfilesリポジトリを取得する。
+3. `system/fedora/system.toml` を参照し、必要な基本環境を確認する。
+4. `repositories/repositories.toml` を参照し、必要な取得元を設定する。
+5. `packages/` 内の各TOMLを参照し、必要なソフトウェアをインストールする。
+6. `settings/settings.toml` を参照し、必要なシステム設定を適用する。
+7. GNU Stowを使用して、Neovim・WezTerm・zshなどのホームディレクトリ設定を展開する。
+8. 現在の環境と管理情報を照合し、不足や差異を確認する。
+
+実際の再構築手順や自動化の範囲は、手動で再現できることを確認したうえで決定する。
 
 #### Future Development
 
@@ -105,6 +261,8 @@ system/
 - `install`：管理情報に基づくインストール
 - `check`：現在の環境と管理情報の照合
 
+将来的には、現在の環境と管理情報の差分表示や、再構築に必要な情報の確認なども検討する。
+
 ※ 管理形式・コマンド仕様は今後の設計・実装で確定する。
 
 ### 4.2 WSL
@@ -113,11 +271,11 @@ WSL環境で利用する設定ファイルやWindows連携用スクリプトを�
 
 #### Version / Environment
 
-| 項目          | 情報                               |
-| ------------- | ---------------------------------- |
-| Environment   | WSL                                |
-| Distribution  | Ubuntu（詳細なバージョンは要確認） |
-| Shell / Tools | 要確認                             |
+| 項目 | 情報 |
+| --- | --- |
+| Environment | WSL |
+| Distribution | Ubuntu（詳細なバージョンは要確認） |
+| Shell / Tools | 要確認 |
 
 #### Existing Files
 
@@ -179,7 +337,7 @@ Note:
 
 Reference:
 
-- [WSLのターミナルの表示を良い感じにする](https://qiita.com/tomtwinkle/items/41c06f53e81186186e9d#%E5%8F%82%E8%80%83%E8%A8%98%E4%BA%8B)
+- [WSLのターミナルの表示を良い感じにする](https://qiita.com/tomtwinkle/items/41c06f53e81186186e9d#参考記事)
 
 ##### `settings.json`
 
@@ -199,12 +357,12 @@ Note:
 
 #### Version / Environment
 
-| 項目                     | 情報         |
-| ------------------------ | ------------ |
-| Distribution             | Lubuntu      |
-| Window Manager           | Openbox      |
-| Openbox Version          | 要確認       |
-| Configuration            | XML          |
+| 項目 | 情報 |
+| --- | --- |
+| Distribution | Lubuntu |
+| Window Manager | Openbox |
+| Openbox Version | 要確認 |
+| Configuration | XML |
 | Configuration Generation | Shell Script |
 
 #### Directory Structure
@@ -310,7 +468,11 @@ Note:
 
 ### Fedora
 
-- 環境の棚卸し・記録方法は今後整備する。
+- `system.toml` で現在の環境情報を確認する。
+- `packages/` で再構築対象のソフトウェアを確認する。
+- `repositories/` で必要な取得元を確認する。
+- `settings/` でシステム設定を確認する。
+- ホームディレクトリ内のアプリケーション設定はGNU Stowで展開する。
 - 将来的にRust製CLIによる管理・復元を目指す。
 
 ### WSL
@@ -339,12 +501,13 @@ Note:
 
 ## 7. Change Log
 
-| Date       | Changes                                                                                                            |
-| ---------- | ------------------------------------------------------------------------------------------------------------------ |
+| Date | Changes |
+| --- | --- |
 | 2026-12-25 | `wsl/`、`openbox/` を `system/` 配下へ整理する方針に変更。Fedora環境管理の追加を想定して `system/fedora/` を作成。 |
-| 2026-12-25 | 既存のWSL・Openboxの管理情報を統合し、`toc_system.md` を作成。                                                     |
+| 2026-12-25 | 既存のWSL・Openboxの管理情報を統合し、`toc_system.md` を作成。 |
+| 2026-12-26 | Fedoraの管理方針・TOML構成・再構築手順を統合。Fedora専用READMEではなく、本ファイルで環境全体の管理情報を集約する方針に変更。 |
 
-## 要確認事項
+## 8. 要確認事項
 
 ### General
 
@@ -353,10 +516,13 @@ Note:
 
 ### Fedora
 
-- インストール済みソフトウェアの棚卸し。
-- 各ソフトウェアの導入元・導入方法・用途の確認。
-- 管理データの形式・ディレクトリ構成の決定。
-- Rust製CLIの設計・実装方針の決定。
+- インストール済みソフトウェアから、今後も使用する管理対象を選定する。
+- 各ソフトウェアの導入元・導入方法・用途を確認する。
+- DNF・Flatpak・Cargoなどの管理情報を整理する。
+- TOMLの項目・構造を必要最小限に確定する。
+- リポジトリ・システム設定の管理方法を確定する。
+- 手動で別PCに環境を再構築できることを確認する。
+- Rust製CLI `envctl` の設計・実装方針を決定する。
 
 ### WSL
 
