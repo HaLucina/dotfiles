@@ -1,0 +1,11 @@
+# ~/dotfiles/.ignore
+
+# このファイルはfzfでワード検索する際に隠しファイルが除外されないようにする為作成。
+# Neovimのfzf/Telescopeによるgrep [<leader>fs] 検索から、.localや.config等が除外されないため
+
+# 1. すべての非表示・隠しファイル/ディレクトリ（.*）を検索対象にする
+!.*
+
+# 2. ただし、重いキャッシュやプラグイン実体などのノイズは、ripgrepの段階で除外しておく
+.local/share/
+.cache/

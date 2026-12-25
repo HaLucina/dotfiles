@@ -1,0 +1,1 @@
+ONLYOFFICE Desktop Editors	org.onlyoffice.desktopeditors	10.0.0	stable	system

@@ -6,10 +6,10 @@ dotfilesを利用した環境構築・初期セットアップを行うスクリ
 
 ## 2. Version / Environment
 
-| 項目 | 情報 |
-|---|---|
-| Shell | POSIX sh / Bash等（各ファイルで確認） |
-| Platform | Fedora / WSL等 |
+| 項目     | 情報                                  |
+| -------- | ------------------------------------- |
+| Shell    | POSIX sh / Bash等（各ファイルで確認） |
+| Platform | Fedora / WSL等                        |
 
 ## 3. Directory Structure
 
@@ -45,21 +45,21 @@ setups/
 
 ## ファイル一覧
 
-| ファイル | 役割 |
-|---|---|
-| [design_document.md](../setups/design_document.md) | 設定・データファイル。具体的な値と利用側の設定を確認する。 |
-| [install.sh](../setups/install.sh) | CLIオプションを解析し、環境変数を設定してrunner.shへ処理を委譲する入口。 |
-| [common.sh](../setups/lib/common.sh) | 色付きログ、DRY_RUN対応のコマンド実行、既存ファイルを退避してシンボリックリンクを作る共通関数。 |
-| [detect-os.sh](../setups/lib/detect-os.sh) | WSLかどうかと/etc/os-releaseを使ってOS_TYPE等を設定する。 |
-| [font-setup.sh](../setups/lib/font-setup.sh) | JetBrainsMono Nerd Fontの有無を確認して導入し、Ptyxisのフォント設定を調整する。 |
-| [github.sh](../setups/lib/github.sh) | GitHub CLIの導入と、環境変数または対話入力によるGit global user.name/email設定。 |
-| [keyd.sh](../setups/lib/keyd.sh) | WSLではkeyd処理をスキップし、必要ならFedoraでビルドを試み、設定を/etc/keydへ配置する。 |
-| [packages.sh](../setups/lib/packages.sh) | apt/dnfを検出し、未導入パッケージだけをインストールする。 |
-| [stow.sh](../setups/lib/stow.sh) | Stow対象ディレクトリを検出して再適用し、bashrc/bash_profileのリンクも補完する。 |
-| [user-dirs.sh](../setups/lib/user-dirs.sh) | GUIセッションでXDGユーザーディレクトリを英語名へ正規化し、日本語名フォルダの内容を移動する。 |
-| [windows.sh](../setups/lib/windows.sh) | WSLからWindowsユーザー名を取得し、Windows側StartupへAHKファイルをコピーする。 |
-| [runner.sh](../setups/runner.sh) | セットアップ処理のオーケストレーター。各libを読み込み、パッケージ・Git・keyd・Windows資産・フォント・Stow・XDGユーザーディレクトリ処理を順に呼び出す。 |
-| [usage.txt](../setups/usage.txt) | 設定・データファイル。具体的な値と利用側の設定を確認する。 |
+| ファイル                                           | 役割                                                                                                                                                   |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [design_document.md](../setups/design_document.md) | 設定・データファイル。具体的な値と利用側の設定を確認する。                                                                                             |
+| [install.sh](../setups/install.sh)                 | CLIオプションを解析し、環境変数を設定してrunner.shへ処理を委譲する入口。                                                                               |
+| [common.sh](../setups/lib/common.sh)               | 色付きログ、DRY_RUN対応のコマンド実行、既存ファイルを退避してシンボリックリンクを作る共通関数。                                                        |
+| [detect-os.sh](../setups/lib/detect-os.sh)         | WSLかどうかと/etc/os-releaseを使ってOS_TYPE等を設定する。                                                                                              |
+| [font-setup.sh](../setups/lib/font-setup.sh)       | JetBrainsMono Nerd Fontの有無を確認して導入し、Ptyxisのフォント設定を調整する。                                                                        |
+| [github.sh](../setups/lib/github.sh)               | GitHub CLIの導入と、環境変数または対話入力によるGit global user.name/email設定。                                                                       |
+| [keyd.sh](../setups/lib/keyd.sh)                   | WSLではkeyd処理をスキップし、必要ならFedoraでビルドを試み、設定を/etc/keydへ配置する。                                                                 |
+| [packages.sh](../setups/lib/packages.sh)           | apt/dnfを検出し、未導入パッケージだけをインストールする。                                                                                              |
+| [stow.sh](../setups/lib/stow.sh)                   | Stow対象ディレクトリを検出して再適用し、bashrc/bash_profileのリンクも補完する。                                                                        |
+| [user-dirs.sh](../setups/lib/user-dirs.sh)         | GUIセッションでXDGユーザーディレクトリを英語名へ正規化し、日本語名フォルダの内容を移動する。                                                           |
+| [windows.sh](../setups/lib/windows.sh)             | WSLからWindowsユーザー名を取得し、Windows側StartupへAHKファイルをコピーする。                                                                          |
+| [runner.sh](../setups/runner.sh)                   | セットアップ処理のオーケストレーター。各libを読み込み、パッケージ・Git・keyd・Windows資産・フォント・Stow・XDGユーザーディレクトリ処理を順に呼び出す。 |
+| [usage.txt](../setups/usage.txt)                   | 設定・データファイル。具体的な値と利用側の設定を確認する。                                                                                             |
 
 ## 構成・処理の読み方
 
@@ -294,9 +294,9 @@ setups/
 - **元コメント:** `# オーケストレータ：ライブラリを読み込んでインストール手順を実行します`
   - **意味・Why:** 実装の役割や対象を補足する注記。本文が示す内容は「オーケストレータ：ライブラリを読み込んでインストール手順を実行します」。採用理由まではコメントに明記されていないため、根拠のないWhyは追加せず、実装と合わせて読む。
 - **元コメント:** `# Ensure scripts are executable (apply chmod +x to setups/*.sh and setups/lib/*.sh)`
-  - **意味・Why:** 設計上の条件・目的を説明する注記。本文から読み取れる意図は「Ensure scripts are executable (apply chmod +x to setups/*.sh and setups/lib/*.sh)」。実装変更時には、この条件が今も必要かを確認する。
+  - **意味・Why:** 設計上の条件・目的を説明する注記。本文から読み取れる意図は「Ensure scripts are executable (apply chmod +x to setups/_.sh and setups/lib/_.sh)」。実装変更時には、この条件が今も必要かを確認する。
 - **元コメント:** `# setups/*.sh と setups/lib/*.sh に実行権を付与します（setup 時に一度実行）`
-  - **意味・Why:** 実装の役割や対象を補足する注記。本文が示す内容は「setups/*.sh と setups/lib/*.sh に実行権を付与します（setup 時に一度実行）」。採用理由まではコメントに明記されていないため、根拠のないWhyは追加せず、実装と合わせて読む。
+  - **意味・Why:** 実装の役割や対象を補足する注記。本文が示す内容は「setups/_.sh と setups/lib/_.sh に実行権を付与します（setup 時に一度実行）」。採用理由まではコメントに明記されていないため、根拠のないWhyは追加せず、実装と合わせて読む。
 - **元コメント:** `# sets OS_TYPE, IS_WSL, OS_ID, OS_PRETTY`
   - **意味・Why:** 実装の役割や対象を補足する注記。本文が示す内容は「sets OS_TYPE, IS_WSL, OS_ID, OS_PRETTY」。採用理由まではコメントに明記されていないため、根拠のないWhyは追加せず、実装と合わせて読む。
 - **元コメント:** `# Install packages unless NO_PKG specified`

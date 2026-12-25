@@ -1,0 +1,84 @@
+=== OS ===
+NAME="Fedora Linux"
+VERSION="43 (Workstation Edition)"
+RELEASE_TYPE=stable
+ID=fedora
+VERSION_ID=43
+VERSION_CODENAME=""
+PRETTY_NAME="Fedora Linux 43 (Workstation Edition)"
+ANSI_COLOR="0;38;2;60;110;180"
+LOGO=fedora-logo-icon
+CPE_NAME="cpe:/o:fedoraproject:fedora:43"
+DEFAULT_HOSTNAME="fedora"
+HOME_URL="https://fedoraproject.org/"
+DOCUMENTATION_URL="https://docs.fedoraproject.org/en-US/fedora/f43/"
+SUPPORT_URL="https://ask.fedoraproject.org/"
+BUG_REPORT_URL="https://bugzilla.redhat.com/"
+REDHAT_BUGZILLA_PRODUCT="Fedora"
+REDHAT_BUGZILLA_PRODUCT_VERSION=43
+REDHAT_SUPPORT_PRODUCT="Fedora"
+REDHAT_SUPPORT_PRODUCT_VERSION=43
+SUPPORT_END=2026-12-02
+VARIANT="Workstation Edition"
+VARIANT_ID=workstation
+
+=== Kernel ===
+7.0.10-101.fc43.x86_64
+
+=== DNF ===
+dnf5 バージョン 5.2.18.0
+dnf5 プラグイン API バージョン 2.0
+libdnf5 バージョン 5.2.18.0
+libdnf5 プラグイン API バージョン 2.2
+
+読み込まれた dnf5 プラグイン:
+  名前: builddep
+  バージョン: 1.0.0
+  API バージョン: 2.0
+
+  名前: changelog
+  バージョン: 1.0.0
+  API バージョン: 2.0
+
+  名前: config-manager
+  バージョン: 0.1.0
+  API バージョン: 2.0
+
+  名前: copr
+  バージョン: 0.1.0
+  API バージョン: 2.0
+
+  名前: needs_restarting
+  バージョン: 1.0.0
+  API バージョン: 2.0
+
+  名前: repoclosure
+  バージョン: 1.0.0
+  API バージョン: 2.0
+
+  名前: repomanage
+  バージョン: 1.0.0
+  API バージョン: 2.0
+
+  名前: reposync
+  バージョン: 1.0.0
+  API バージョン: 2.0
+
+Loaded libdnf5 plugins:
+  名前: expired-pgp-keys
+  バージョン: 1.0.0
+  API バージョン: 2.1
+
+  名前: notify_packagekit
+  バージョン: 1.3.4
+  API バージョン: 2.2
+
+=== Flatpak ===
+Flatpak 1.16.6
+
+=== Rust ===
+rustc 1.93.1 (01f6ddf75 2026-02-11)
+cargo 1.93.1 (083ac5135 2025-12-15)
+
+=== Shell ===
+/bin/zsh

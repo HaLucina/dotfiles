@@ -10,13 +10,13 @@
 
 ## 2. Version / Environment
 
-| 項目 | 情報 |
-|---|---|
-| Editor | Neovim |
-| Configuration language | Lua |
-| Plugin manager | lazy.nvim |
-| Plugin lock file | `lazy-lock.json` |
-| Neovim version | 要確認 |
+| 項目                   | 情報             |
+| ---------------------- | ---------------- |
+| Editor                 | Neovim           |
+| Configuration language | Lua              |
+| Plugin manager         | lazy.nvim        |
+| Plugin lock file       | `lazy-lock.json` |
+| Neovim version         | 要確認           |
 
 ## 3. Directory Structure
 
@@ -123,6 +123,7 @@
 ### Entry Points
 
 <a id="initlua-entry"></a>
+
 #### `init.lua`
 
 **Source:** [init.lua](../nvim/.config/nvim/init.lua)
@@ -143,6 +144,7 @@ require("my.lazy")
 設定モジュールの追加・読み込み順を変更する場合は、このファイルを確認する。
 
 <a id="lazy-lua"></a>
+
 #### `lua/my/lazy.lua`
 
 **Source:** [lazy.lua](../nvim/.config/nvim/lua/my/lazy.lua)
@@ -162,6 +164,7 @@ lazy.nvimのセットアップを行う。プラグインの取得・ロード�
 `lua/my/core/` は、プラグインに依存しないNeovim本体の基本設定や共通処理をまとめる。
 
 <a id="coreinitlua"></a>
+
 #### `lua/my/core/init.lua`
 
 **Source:** [core/init.lua](../nvim/.config/nvim/lua/my/core/init.lua)
@@ -175,6 +178,7 @@ Core配下の設定モジュールをまとめて読み込むためのモジュ�
 `require("my.core")` から呼び出される。読み込み対象や順序を変更するときに確認する。
 
 <a id="functionslua"></a>
+
 #### `lua/my/core/functions.lua`
 
 **Source:** [functions.lua](../nvim/.config/nvim/lua/my/core/functions.lua)
@@ -198,6 +202,7 @@ f.push_key_is('Keys', f.myfunc)
 `f` は `functions.lua` モジュール内で定義した関数を示すための参照名として使われている。実際の引数や戻り値は現行ソースを確認する。
 
 <a id="highlightslua"></a>
+
 #### `lua/my/core/highlights.lua`
 
 **Source:** [highlights.lua](../nvim/.config/nvim/lua/my/core/highlights.lua)
@@ -221,6 +226,7 @@ f.push_key_is('Keys', f.myfunc)
 上記は既存TOCに残されていた説明に基づく。関数名・イベント・現在の実装が一致しているかは現行ソースで確認する。
 
 <a id="imelua"></a>
+
 #### `lua/my/core/ime.lua`
 
 **Source:** [ime.lua](../nvim/.config/nvim/lua/my/core/ime.lua)
@@ -234,6 +240,7 @@ IME（日本語入力など）の状態に関係する設定・処理を置く�
 既存TOCには別ファイルの説明が誤って重複していたため、具体的な動作・利用API・切り替え条件は未確認。現行ソースを確認して追記する。
 
 <a id="keymapslua"></a>
+
 #### `lua/my/core/keymaps.lua`
 
 **Source:** [keymaps.lua](../nvim/.config/nvim/lua/my/core/keymaps.lua)
@@ -263,6 +270,7 @@ vim.keymap.set('n', 'j', function() myfunc('j') end)
 - [Neovim Lua Guide - Mapping](https://neovim.io/doc/user/lua.html#lua-guide-mappings)
 
 <a id="optionslua"></a>
+
 #### `lua/my/core/options.lua`
 
 **Source:** [options.lua](../nvim/.config/nvim/lua/my/core/options.lua)
@@ -280,6 +288,7 @@ Neovimの標準オプションを設定する。
 `lua/my/plugins/` には、プラグインの宣言や個別設定を配置する。プラグインの読み込み方式・依存関係・設定内容は各ファイルを参照する。
 
 <a id="pluginsinitlua"></a>
+
 #### `lua/my/plugins/init.lua`
 
 **Source:** [plugins/init.lua](../nvim/.config/nvim/lua/my/plugins/init.lua)
@@ -293,6 +302,7 @@ Neovimの標準オプションを設定する。
 現行ファイルがプラグイン一覧の集約・読み込みをどのように行っているか、また `plenary.nvim` の依存関係が現在も有効かは要確認。
 
 <a id="alpha-lua"></a>
+
 #### `lua/my/plugins/alpha.lua`
 
 **Source:** [alpha.lua](../nvim/.config/nvim/lua/my/plugins/alpha.lua)
@@ -310,6 +320,7 @@ Neovimの標準オプションを設定する。
 現在のプラグイン設定・ロードイベント・キー操作は現行ソースで確認する。
 
 <a id="auto-sessionlua"></a>
+
 #### `lua/my/plugins/auto-session.lua`
 
 **Source:** [auto-session.lua](../nvim/.config/nvim/lua/my/plugins/auto-session.lua)
@@ -330,6 +341,7 @@ Neovimの標準オプションを設定する。
 自動復元の有効・無効や除外ディレクトリなど、現在の設定値は現行ソースで確認する。
 
 <a id="autopairslua"></a>
+
 #### `lua/my/plugins/autopairs.lua`
 
 **Source:** [autopairs.lua](../nvim/.config/nvim/lua/my/plugins/autopairs.lua)
@@ -343,6 +355,7 @@ Neovimの標準オプションを設定する。
 以前のメモではnvim-cmpやTree-sitterとの連携が記録されている。現在の依存関係・設定内容は現行ソースで確認する。
 
 <a id="bufferlinelua"></a>
+
 #### `lua/my/plugins/bufferline.lua`
 
 **Source:** [bufferline.lua](../nvim/.config/nvim/lua/my/plugins/bufferline.lua)
@@ -356,6 +369,7 @@ Neovimの標準オプションを設定する。
 以前のメモには `mode = "tabs"` や `nvim-web-devicons` への依存が記録されている。現在の設定は現行ソースで確認する。
 
 <a id="colorschemelua"></a>
+
 #### `lua/my/plugins/colorscheme.lua`
 
 **Source:** [colorscheme.lua](../nvim/.config/nvim/lua/my/plugins/colorscheme.lua)
@@ -369,6 +383,7 @@ Neovimの標準オプションを設定する。
 旧メモにはTokyoNightの利用や優先ロード設定が記録されているが、現在のファイル名・使用テーマと一致するかは未確認。
 
 <a id="commentlua"></a>
+
 #### `lua/my/plugins/comment.lua`
 
 **Source:** [comment.lua](../nvim/.config/nvim/lua/my/plugins/comment.lua)
@@ -386,6 +401,7 @@ Neovimの標準オプションを設定する。
 旧メモにあるプラグイン名やキー操作が現行設定と一致するか確認する。
 
 <a id="dressinglua"></a>
+
 #### `lua/my/plugins/dressing.lua`
 
 **Source:** [dressing.lua](../nvim/.config/nvim/lua/my/plugins/dressing.lua)
@@ -399,6 +415,7 @@ Neovimの標準オプションを設定する。
 以前のメモではファイル名変更時の入力UIやLSPのコードアクションUIへの利用が記録されている。現在の設定を確認する。
 
 <a id="formattinglua"></a>
+
 #### `lua/my/plugins/formatting.lua`
 
 **Source:** [formatting.lua](../nvim/.config/nvim/lua/my/plugins/formatting.lua)
@@ -412,6 +429,7 @@ Neovimの標準オプションを設定する。
 使用するフォーマッター、ファイルタイプごとの対応、実行タイミング、Masonとの連携は未確認。現行ソースを確認して追記する。
 
 <a id="gitsignslua"></a>
+
 #### `lua/my/plugins/gitsigns.lua`
 
 **Source:** [gitsigns.lua](../nvim/.config/nvim/lua/my/plugins/gitsigns.lua)
@@ -435,6 +453,7 @@ Neovimの標準オプションを設定する。
 上記のキー割り当ては既存メモ由来。実際のキー表記・割り当ては現行ソースと [全キーマップ一覧](toc_ALLKeyMap.md) で確認する。
 
 <a id="indent-blanklinelua"></a>
+
 #### `lua/my/plugins/indent-blankline.lua`
 
 **Source:** [indent-blankline.lua](../nvim/.config/nvim/lua/my/plugins/indent-blankline.lua)
@@ -448,6 +467,7 @@ Neovimの標準オプションを設定する。
 Tree-sitterを利用したスコープ強調について旧メモに記録がある。現在の設定・イベントは現行ソースで確認する。
 
 <a id="lazygitlua"></a>
+
 #### `lua/my/plugins/lazygit.lua`
 
 **Source:** [lazygit.lua](../nvim/.config/nvim/lua/my/plugins/lazygit.lua)
@@ -465,6 +485,7 @@ Tree-sitterを利用したスコープ強調について旧メモに記録があ
 現在のコマンド・キーマップ・依存関係を確認する。
 
 <a id="lintinglua"></a>
+
 #### `lua/my/plugins/linting.lua`
 
 **Source:** [linting.lua](../nvim/.config/nvim/lua/my/plugins/linting.lua)
@@ -482,6 +503,7 @@ Tree-sitterを利用したスコープ強調について旧メモに記録があ
 旧メモには `Space L` による手動実行、Mason経由のインストールが記載されている。現在の設定を確認する。
 
 <a id="lspmasonlua"></a>
+
 #### `lua/my/plugins/lsp/mason.lua`
 
 **Source:** [lsp/mason.lua](../nvim/.config/nvim/lua/my/plugins/lsp/mason.lua)
@@ -503,6 +525,7 @@ Tree-sitterを利用したスコープ強調について旧メモに記録があ
 旧メモでは `mason-lspconfig.nvim` や `mason-tool-installer.nvim` との連携が記録されている。現在の依存関係・設定方法は現行ソースで確認する。
 
 <a id="lualinelua"></a>
+
 #### `lua/my/plugins/lualine.lua`
 
 **Source:** [lualine.lua](../nvim/.config/nvim/lua/my/plugins/lualine.lua)
@@ -516,6 +539,7 @@ Tree-sitterを利用したスコープ強調について旧メモに記録があ
 以前のメモにはモード別カラー、非アクティブウィンドウ、lazy.nvimの更新状態表示などが記録されている。現在の設定を確認する。
 
 <a id="nvim-cmplua"></a>
+
 #### `lua/my/plugins/nvim-cmp.lua`
 
 **Source:** [nvim-cmp.lua](../nvim/.config/nvim/lua/my/plugins/nvim-cmp.lua)
@@ -540,6 +564,7 @@ Tree-sitterを利用したスコープ強調について旧メモに記録があ
 過去のメモにはblink.cmpへの移行検討もある。現在nvim-cmpを継続利用しているか、lockファイルと現行設定を確認する。
 
 <a id="nvim-treelua"></a>
+
 #### `lua/my/plugins/nvim-tree.lua`
 
 **Source:** [nvim-tree.lua](../nvim/.config/nvim/lua/my/plugins/nvim-tree.lua)
@@ -553,6 +578,7 @@ Tree-sitterを利用したスコープ強調について旧メモに記録があ
 旧TOCには個別の説明がなかったため、表示方法・キーマップ・ファイル操作時の連携は未確認。
 
 <a id="surroundlua"></a>
+
 #### `lua/my/plugins/surround.lua`
 
 **Source:** [surround.lua](../nvim/.config/nvim/lua/my/plugins/surround.lua)
@@ -574,6 +600,7 @@ Tree-sitterを利用したスコープ強調について旧メモに記録があ
 実際のキーマップ・対応対象はプラグインのバージョンと現行設定で確認する。
 
 <a id="telescopelua"></a>
+
 #### `lua/my/plugins/telescope.lua`
 
 **Source:** [telescope.lua](../nvim/.config/nvim/lua/my/plugins/telescope.lua)
@@ -598,6 +625,7 @@ Tree-sitterを利用したスコープ強調について旧メモに記録があ
 旧メモには `plenary.nvim` や `telescope-fzf-native` などの依存関係が記載されている。現在の依存関係・キー割り当ては現行ソースで確認する。
 
 <a id="todo-commentslua"></a>
+
 #### `lua/my/plugins/todo-comments.lua`
 
 **Source:** [todo-comments.lua](../nvim/.config/nvim/lua/my/plugins/todo-comments.lua)
@@ -618,6 +646,7 @@ Tree-sitterを利用したスコープ強調について旧メモに記録があ
 現在のキーワード・キーマップ・連携先を確認する。
 
 <a id="treesitterlua"></a>
+
 #### `lua/my/plugins/treesitter.lua`
 
 **Source:** [treesitter.lua](../nvim/.config/nvim/lua/my/plugins/treesitter.lua)
@@ -635,6 +664,7 @@ Tree-sitterを利用したスコープ強調について旧メモに記録があ
 現在のプラグイン構成・設定APIは現行ソースと利用中のnvim-treesitterのバージョンで確認する。
 
 <a id="troublelua"></a>
+
 #### `lua/my/plugins/trouble.lua`
 
 **Source:** [trouble.lua](../nvim/.config/nvim/lua/my/plugins/trouble.lua)
@@ -657,6 +687,7 @@ Tree-sitterを利用したスコープ強調について旧メモに記録があ
 現在のTroubleのバージョン・コマンド・キーマップを確認する。
 
 <a id="vim-maximizerlua"></a>
+
 #### `lua/my/plugins/vim-maximizer.lua`
 
 **Source:** [vim-maximizer.lua](../nvim/.config/nvim/lua/my/plugins/vim-maximizer.lua)
@@ -670,6 +701,7 @@ Tree-sitterを利用したスコープ強調について旧メモに記録があ
 旧メモに `Space SM` の操作が記録されている。現行の割り当てはソースで確認する。
 
 <a id="which-keylua"></a>
+
 #### `lua/my/plugins/which-key.lua`
 
 **Source:** [which-key.lua](../nvim/.config/nvim/lua/my/plugins/which-key.lua)

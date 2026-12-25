@@ -6,10 +6,10 @@
 
 ## 2. Version / Environment
 
-| 項目 | 情報 |
-|---|---|
-| Shell / Runtime | 要確認 |
-| Platform | Fedora / WSL等（スクリプトごとに確認） |
+| 項目            | 情報                                   |
+| --------------- | -------------------------------------- |
+| Shell / Runtime | 要確認                                 |
+| Platform        | Fedora / WSL等（スクリプトごとに確認） |
 
 ## 3. Directory Structure
 
@@ -38,13 +38,13 @@ scripts/
 
 ## ファイル一覧
 
-| ファイル | 役割 |
-|---|---|
-| [hello.rs](../scripts/.local/bin/hello.rs) | Rustで書かれた単体実行用サンプル／コマンド。 |
-| [install.sh](../scripts/.local/bin/install.sh) | OS／パッケージマネージャーを判定し、引数または既定値のパッケージを導入するクロスディストリビューション用スクリプト。 |
-| [sonic](../scripts/.local/bin/sonic) | シェル上で利用する独自コマンド。実装内容はファイル本体を参照。 |
-| [sync-readme-tree.sh](../scripts/.local/bin/sync-readme-tree.sh) | README内のディレクトリツリーを更新するための補助スクリプト。 |
-| [test.rs](../scripts/.local/bin/test.rs) | Rustで書かれた実験用スクリプト。 |
+| ファイル                                                         | 役割                                                                                                                 |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| [hello.rs](../scripts/.local/bin/hello.rs)                       | Rustで書かれた単体実行用サンプル／コマンド。                                                                         |
+| [install.sh](../scripts/.local/bin/install.sh)                   | OS／パッケージマネージャーを判定し、引数または既定値のパッケージを導入するクロスディストリビューション用スクリプト。 |
+| [sonic](../scripts/.local/bin/sonic)                             | シェル上で利用する独自コマンド。実装内容はファイル本体を参照。                                                       |
+| [sync-readme-tree.sh](../scripts/.local/bin/sync-readme-tree.sh) | README内のディレクトリツリーを更新するための補助スクリプト。                                                         |
+| [test.rs](../scripts/.local/bin/test.rs)                         | Rustで書かれた実験用スクリプト。                                                                                     |
 
 ## 構成・処理の読み方
 

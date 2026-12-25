@@ -6,11 +6,11 @@ Vimの設定、プラグイン管理、関連スクリプトを管理するデ�
 
 ## 2. Version / Environment
 
-| 項目 | 情報 |
-|---|---|
-| Editor | Vim |
+| 項目           | 情報                         |
+| -------------- | ---------------------------- |
+| Editor         | Vim                          |
 | Plugin manager | dein.vim等（現行構成を確認） |
-| Version | 要確認 |
+| Version        | 要確認                       |
 
 ## 3. Directory Structure
 

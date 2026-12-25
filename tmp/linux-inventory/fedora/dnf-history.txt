@@ -1,0 +1,36 @@
+ID Command line                            Date and time       Action(s) Altered
+35 dnf install rustfmt clippy rust-analyze 2026-12-05 19:11:27                 9
+34 dnf remove brave-browser                2026-09-10 21:27:29                 2
+33 dnf install brave-browser               2026-09-10 20:39:34                 2
+32 dnf install dnf-plugins-core            2026-09-10 20:39:04                 3
+31 dnf install -y make gcc-c++             2026-05-31 17:39:16                 2
+30 dnf update -y                           2026-05-31 17:29:31              1370
+29 dnf install fuse-libs                   2026-03-27 19:55:22                 1
+28 dnf install lazygit                     2026-03-22 21:20:55                 1
+27 dnf install fd-find                     2026-03-17 16:41:39                 2
+26 dnf remove python3-pylint               2026-03-15 19:48:45                 7
+25 dnf install python3-pylint              2026-03-15 19:43:01                 7
+24 dnf install zoxide                      2026-03-15 16:52:30                 1
+23 dnf remove tmux                         2026-03-09 05:35:34                17
+22 dnf install xdotool                     2026-03-08 15:53:10                 2
+21 dnf install wezterm                     2026-03-04 02:05:50                 4
+20 dnf install yazi                        2026-03-01 05:14:47                 1
+19 dnf install jetbrains-mono-fonts-all    2026-02-26 23:17:18                 3
+18 dnf install bat                         2026-02-08 17:21:29                 1
+17 dnf install -y git gcc make libevdev-de 2026-02-08 17:06:38                23
+16 dnf install -y stow zsh wget neovim mak 2026-02-08 17:06:30                42
+15 dnf install -y gh                       2026-02-01 13:08:27                 1
+14 dnf install git -y                      2026-02-01 11:12:04                65
+13 dnf remove git neovim -y                2026-02-01 11:11:37                84
+12 dnf install git neovim -y               2026-02-01 11:10:24                19
+11 dnf install -y asusctl supergfxctl asus 2026-01-13 17:05:20                 3
+10 dnf upgrade --refresh -y                2026-01-13 16:49:06                12
+ 9 dnf autoremove -y                       2026-01-13 16:48:53                 1
+ 8 dnf remove asusctl-6.2.0-1.fc43.x86_64  2026-01-13 16:48:43                 3
+ 7 dnf reinstall asusctl supergfxctl rog-c 2026-01-11 21:11:33                 6
+ 6 dnf install asusd supergfxctl rog-contr 2026-01-11 20:56:03                 3
+ 5 dnf update                              2026-01-11 20:02:15              1417
+ 4 dnf install vivaldi-stable              2026-01-11 19:26:55                 2
+ 3 dnf install ibus-mozc                   2026-01-11 19:14:12                10
+ 2 dnf5 --config /kiwi_dnf5.config -y --di 2025-10-23 04:04:50              1710
+ 1 dnf5 --config /builddir/result/image/bu 2025-10-23 03:50:45               286

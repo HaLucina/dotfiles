@@ -6,11 +6,11 @@ Vivaldiのデスクトップ起動エントリーとブラウザーUI向けカ�
 
 ## 2. Version / Environment
 
-| 項目 | 情報 |
-|---|---|
-| Application | Vivaldi |
-| Platform | Linux desktop |
-| Version | 要確認 |
+| 項目        | 情報          |
+| ----------- | ------------- |
+| Application | Vivaldi       |
+| Platform    | Linux desktop |
+| Version     | 要確認        |
 
 ## 3. Directory Structure
 
@@ -41,14 +41,14 @@ vivaldi/
 
 ## ファイル一覧
 
-| ファイル | 役割 |
-|---|---|
-| [vivaldi.desktop](../vivaldi/.config/autostart/vivaldi.desktop) | 設定・データファイル。具体的な値と利用側の設定を確認する。 |
-| [custom.css](../vivaldi/.config/css/custom.css) | VivaldiブラウザーのUIに適用するカスタムCSS。 |
-| [custom.css.bk](../vivaldi/.config/css/custom.css.bk) | 設定・データファイル。具体的な値と利用側の設定を確認する。 |
-| [custom_v1.0.css.bk](../vivaldi/.config/css/custom_v1.0.css.bk) | 設定・データファイル。具体的な値と利用側の設定を確認する。 |
+| ファイル                                                          | 役割                                                       |
+| ----------------------------------------------------------------- | ---------------------------------------------------------- |
+| [vivaldi.desktop](../vivaldi/.config/autostart/vivaldi.desktop)   | 設定・データファイル。具体的な値と利用側の設定を確認する。 |
+| [custom.css](../vivaldi/.config/css/custom.css)                   | VivaldiブラウザーのUIに適用するカスタムCSS。               |
+| [custom.css.bk](../vivaldi/.config/css/custom.css.bk)             | 設定・データファイル。具体的な値と利用側の設定を確認する。 |
+| [custom_v1.0.css.bk](../vivaldi/.config/css/custom_v1.0.css.bk)   | 設定・データファイル。具体的な値と利用側の設定を確認する。 |
 | [tabbar-text-row.txt](../vivaldi/.config/css/tabbar-text-row.txt) | 設定・データファイル。具体的な値と利用側の設定を確認する。 |
-| [tabbar-text.css.bk](../vivaldi/.config/css/tabbar-text.css.bk) | 設定・データファイル。具体的な値と利用側の設定を確認する。 |
+| [tabbar-text.css.bk](../vivaldi/.config/css/tabbar-text.css.bk)   | 設定・データファイル。具体的な値と利用側の設定を確認する。 |
 
 ## 構成・処理の読み方
 

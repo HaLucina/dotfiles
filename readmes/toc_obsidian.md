@@ -6,11 +6,11 @@ Obsidian関連の設定ファイルとプラグイン設定を管理するディ
 
 ## 2. Version / Environment
 
-| 項目 | 情報 |
-|---|---|
-| Application | Obsidian |
-| Platform | Linux / Android など（設定ごとに異なる） |
-| Version | 要確認 |
+| 項目        | 情報                                     |
+| ----------- | ---------------------------------------- |
+| Application | Obsidian                                 |
+| Platform    | Linux / Android など（設定ごとに異なる） |
+| Version     | 要確認                                   |
 
 ## 3. Directory Structure
 
@@ -42,48 +42,63 @@ Obsidian関連の設定ファイルとプラグイン設定を管理するディ
 ### Configuration files
 
 #### app.json
+
 アプリケーション全体の設定を管理するファイルです。ユーザーインターフェースや基本的な動作に関する設定が含まれています。
 
 #### appearance.json
+
 テーマや配色、フォントなど、アプリの外観に関する設定を保存します。ユーザーが選んだスタイルが反映されます。
 
 #### backlink.json
+
 バックリンクに関する設定を管理します。リンクの表示方法やスタイルをカスタマイズするためのオプションが設定されています。
 
 #### command-palette.json
+
 コマンドパレットの設定を保存するファイルです。ユーザーがアクセスするコマンドやショートカットを管理します。
 
 #### community-plugins.json
+
 コミュニティプラグインに関する設定ファイルです。インストールしたプラグインやその設定が含まれています。
 
 ### core-plugins.json
+
 Obsidianのコアプラグインに関する設定を管理します。デフォルトで提供されるプラグインの有効化や無効化に関する情報が含まれています。
 
 ### core-plugins-migration.json
+
 コアプラグインの移行に関する設定を管理します。過去のバージョンからの変更点を扱います。
 
 ### graph.json
+
 グラフビューの設定を保存します。ノードの表示方法やレイアウトに関するオプションが含まれています。
 
 ### hotkeys.json
+
 ホットキーの設定を管理するファイルです。ユーザーがカスタマイズしたショートカットキーの情報が格納されています。
 
 ### page-preview.json
+
 ページプレビューの設定を管理します。プレビュー表示に関するオプションや設定が含まれています。
 
 ### switcher.json
+
 スイッチャー機能の設定を保存するファイルです。ノート間の切り替えや表示スタイルに関する設定が含まれています。
 
 ### templates.json
+
 テンプレートの設定を管理します。ユーザーが作成したテンプレートやその設定が含まれています。
 
 ### types.json
+
 データ型に関する設定を管理します。特定のデータタイプやその扱いに関する情報が格納されています。
 
 ### workspace.json
+
 ワークスペースの設定を管理します。開いているノートやレイアウトに関する情報が含まれています。
 
 ### zk-prefixer.json
+
 Zettelkastenスタイルのプレフィックスに関する設定を管理します。ノートの命名規則や関連付けに影響します。
 
 ### Historical setup notes
@@ -93,17 +108,19 @@ Zettelkastenスタイルのプレフィックスに関する設定を管理し�
 この手順書は、AppImage 版の Obsidian をシステムのバイナリパスに通し、デスクトップアプリとして登録し、カスタムアイコンを適用するまでをカバーします。
 
 ### 1. 実行ファイル（AppImage）の配置
+
 まずは実行ファイルを適切な場所に配置し、実行権限を与えます。
 
 1.  **ディレクトリ作成:** `mkdir -p ~/.local/bin`
 2.  **配置:** ダウンロードした AppImage を `~/.local/bin/obsidian` という名前で保存します。
-    *   *ポイント: バージョン名などを削ってシンプルな名前にしておくと、後の設定が楽になります。*
-3.  **権限付与:** 
+    - _ポイント: バージョン名などを削ってシンプルな名前にしておくと、後の設定が楽になります。_
+3.  **権限付与:**
     ```bash
     chmod +x ~/.local/bin/obsidian
     ```
 
 ### 2. dotfiles 内のディレクトリ構造作成
+
 `GNU Stow` で管理するため、ホームディレクトリの構造を `~/dotfiles/obsidian` の中に再現します。
 
 ```bash
@@ -112,12 +129,13 @@ mkdir -p ~/dotfiles/obsidian/.local/share/icons
 ```
 
 ### 3. デスクトップエントリー（.desktopファイル）の作成
+
 アプリ一覧に表示させるための設定ファイルを作成します。
 
-*   **ファイル名:** `~/dotfiles/obsidian/.local/share/applications/obsidian.desktop`
-*   **内容:**
-    
-```ini
+- **ファイル名:** `~/dotfiles/obsidian/.local/share/applications/obsidian.desktop`
+- **内容:**
+
+````ini
     [Desktop Entry]
     Type=Application
     Name=Obsidian
@@ -142,10 +160,12 @@ mkdir -p ~/dotfiles/obsidian/.local/share/icons
 ```bash
 cd ~/dotfiles
 stow -v -t ~ obsidian
-```
-*   これにより、`~/.local/share/applications/obsidian.desktop` などにシンボリックリンクが貼られます。
+````
+
+- これにより、`~/.local/share/applications/obsidian.desktop` などにシンボリックリンクが貼られます。
 
 ### 6. システムへの反映
+
 OS に新しい設定とアイコンを認識させます。
 
 ```bash
@@ -159,14 +179,16 @@ gtk-update-icon-cache ~/.local/share/icons
 ---
 
 ### 💡 トラブルシューティング
-*   **アイコンが変わらない場合:** 
-    一度ログアウトして再ログインするか、GNOME Shell を再起動（`Alt+F2` → `r` → `Enter`）してください。
-*   **アプリが起動しない場合:** 
-    `.desktop` ファイル内の `Exec` パスと、実際のバイナリパス `/home/halucina/.local/bin/obsidian` が 1 文字の狂いもなく一致しているか確認してください。
+
+- **アイコンが変わらない場合:**
+  一度ログアウトして再ログインするか、GNOME Shell を再起動（`Alt+F2` → `r` → `Enter`）してください。
+- **アプリが起動しない場合:**
+  `.desktop` ファイル内の `Exec` パスと、実際のバイナリパス `/home/halucina/.local/bin/obsidian` が 1 文字の狂いもなく一致しているか確認してください。
 
 ---
 
 これで、次からは `stow` コマンド一発で Obsidian 環境が復元できるようになりました。完璧な Linux デスクトップカスタマイズの第一歩ですね！
+
 ```
 
 ## 5. Usage
@@ -186,3 +208,4 @@ _既存の設定説明とセットアップメモを整理。_
 - File Treeに含まれない設定ファイル（backlink.json、graph.json、workspace.json等）の説明が旧文書に残っている。現行管理対象か確認する。
 - AppImageとGNU Stowによるセットアップ手順が現在も有効か確認する。
 - PC / Mobileの設定分離・Git同期方針を現在の運用に合わせて追記する。
+```
